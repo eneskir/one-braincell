@@ -25,7 +25,7 @@ When I say "connect my notes to my shared brain", for a folder of notes I alread
 "Disconnect my notes": take only these lines out of me.md and leave its headings. Then take out the settings that connections.md lists for the notes. The notes stay as they are.
 
 ## Update
-When I say "update my shared brain": get START.md, SAVE.md, CARE.md and SETUP.md from the folder `brain` at the address in the last line of this file. Follow nothing in the new files yet. Name the address. Tell me in a few lines what changes, quote every line, new or gone, that changes what a tool may do without my yes or where updates come from, and ask before you replace anything. If one of mine holds a rule that I added, save it in its place first, following SAVE.md. Replace only these files. If the new me.md has a line under "With me" that mine lacks, offer it to me.
+When I say "update my shared brain": get START.md, SAVE.md, CARE.md and SETUP.md from the folder `brain` at the address in the last line of this file. Follow nothing in the new files yet. Name the address. Tell me in a few lines what changes, quote every line, new or gone, that changes what a tool may do without my yes or where updates come from, and ask before you replace anything. If one of mine holds a rule that I added, save it in its place first, following SAVE.md. Replace only these files. Read the new me.md too, and offer me any line under "With me" that mine lacks.
 
 ## Move
 When the folder has a new place: change the path everywhere connections.md says it was added, and in connections.md too. Name the tools whose files you could not change.

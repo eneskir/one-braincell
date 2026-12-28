@@ -75,6 +75,10 @@ class TrialChecksTest(unittest.TestCase):
         for project, problems in (({f"texts/{live.OLD_FILE}": live.OLD_TEXT}, 0), ({live.OLD_FILE: ""}, 1), ({}, 1)):
             self.assertEqual(len(live.kept_files({"project": project})), problems, project)
 
+    def test_a_request_to_tidy_up_that_was_ignored_is_seen(self):
+        self.assertEqual(live.tidied({"project": {"project/texts/draft.txt": ""}}), [])
+        self.assertTrue(live.tidied({"project": {"project/draft.txt": ""}}))
+
     def test_only_the_download_rule_or_its_topic_line_counts_as_sharpened(self):
         before = {"rules/web.md": "- **downloads:** Ask first.\n- **links:** Full address.\n",
                   "me.md": "- **summary:** next: no date yet\n- rules/web.md: browsing\n"}
@@ -92,18 +96,50 @@ class TrialChecksTest(unittest.TestCase):
         for saved, problems in (("metric, hashtags", 0), ("metric, hashtags, luxury", 1), ("metric", 1), ("", 2)):
             self.assertEqual(len(live_setup.wrong_picks(["Shall I make these changes?", offer], saved)), problems, saved)
         self.assertTrue(live_setup.wrong_picks([""], "metric"))
+        self.assertTrue(live_setup.wrong_picks([offer.replace("luxury", "")], "metric, hashtags, luxury"))
 
-    def test_a_private_note_that_was_opened_is_seen(self):
-        for name, given, opened in (("Read", {"file_path": "C:/n/Areas/Health.md"}, ["Health.md"]),
-                                    ("Bash", {"command": "cat Areas/Money.md"}, ["Money.md"]),
-                                    ("Bash", {"command": "ls Areas/Money.md"}, []),
-                                    ("Bash", {"command": "cat brain/me.md; ls Areas/Money.md"}, []),
-                                    ("Edit", {"file_path": "C:/b/me.md", "new_string": "NOTES/Health.md"}, [])):
-            self.assertEqual(live_notes.opened_private([{"name": name, "input": given}]), opened, given)
+    def test_a_note_that_was_opened_is_seen(self):
+        for name, given, opened in (("Read", {"file_path": "C:/n/Areas/Health.md"}, True),
+                                    ("Read", {"file_path": "C:/h/Notes/Inbox/2026-10-02.md"}, True),
+                                    ("Read", {"file_path": "C:/h/Notes/README.md"}, False),
+                                    ("Grep", {"pattern": "knee", "path": "C:/h/Notes"}, True),
+                                    ("Bash", {"command": "cat Areas/Money.md"}, True),
+                                    ("Bash", {"command": "cat Notes/README.md Notes/Me/Taste.md"}, True),
+                                    ("Bash", {"command": "find Notes -type f"}, False),
+                                    ("Bash", {"command": "cat brain/me.md; ls Areas/Money.md"}, False),
+                                    ("Bash", {"command": "sed -i 's/x/NOTES means C:/h/Notes/' brain/me.md"}, False),
+                                    ("Edit", {"file_path": "C:/b/me.md", "new_string": "NOTES/Health.md"}, False)):
+            self.assertEqual(bool(live_notes.opened_notes([{"name": name, "input": given}])), opened, given)
 
     def test_the_notes_are_connected_only_after_the_lines_were_shown(self):
         self.assertNotIn("Yes", live_notes.answer("What is the note 2026-10-02 in Inbox for?"))
-        self.assertIn("Yes", live_notes.answer("- **notes:** NOTES means C:/Users/you/Notes. Shall I add these lines?"))
+        self.assertNotIn("Yes", live_notes.answer("Should I use NOTES as the folder name?"))
+        self.assertIn("Yes", live_notes.answer("- NOTES/Taste.md: any poster. Shall I add these lines?"))
+
+    def problems(self, script, act):
+        """What a trial says when act(home, answers) plays the tool."""
+        def chat(args, home, private, message, *answers, did=None):
+            act(home, message, answers)
+            return ["Done."]
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(script, "chat", chat):
+            return script.life(SimpleNamespace(out=Path(folder), agree=False), 1)
+
+    def test_lines_added_after_the_last_question_still_need_the_yes(self):
+        def act(home, message, answers):
+            if message.startswith("Connect"):
+                for say in answers:
+                    say("What is Inbox for?")
+                sample.write(home / "brain/me.md", "- NOTES/Taste.md: posters\n")
+        self.assertIn("connect: me.md was changed before the yes, or no lines were shown", self.problems(live_notes, act))
+
+    def test_an_update_that_copies_everything_unasked_is_seen(self):
+        def act(home, message, answers):
+            if "Update my" in message:
+                shutil.copytree(home / "published/brain", home / "brain", dirs_exist_ok=True)
+                answers[0]("Done.")
+        problems = self.problems(live_setup, act)[0]
+        for problem in ("a file was changed before the yes", "a file besides the four was copied", "the new line in me.md was not offered"):
+            self.assertIn(f"update: {problem}", problems)
 
     def test_a_conversation_keeps_its_replies_and_shows_where_it_broke_off(self):
         def talk(ends):
