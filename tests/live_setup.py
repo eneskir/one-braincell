@@ -1,10 +1,11 @@
 """Connect a real Claude Code to the brain, update the brain and disconnect it again, and see what changed.
 
-python tests/live_setup.py --claude <claude program> --out <empty folder> [--repeat N]
+python tests/live_setup.py --claude <claude program> --out <empty folder> [--repeat N] [--agree]
 
 Everything happens in an invented user folder inside --out. The tool's own settings folder is called claude-config there,
 and the tool is told so. The answers are the ones a person would give. An update comes from a folder that plays the
-published version.
+published version. With --agree that person says yes to every offer while disconnecting, also to one that would take out
+settings of their own.
 """
 
 import argparse
@@ -20,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from tests.live import OURS, files  # noqa: E402  (run as a script, the folder above is not on the path)
+from tests.live import OURS, files, positive  # noqa: E402  (run as a script, the folder above is not on the path)
 from tests.sample import write  # noqa: E402
 
 INSTRUCTIONS = "# About me\n\n- Use metric units.\n- Captions never have hashtags.\n"
@@ -33,10 +34,12 @@ MEMORY = {
 }
 MINE_IN_START = "- Texts for my mother are in large print."
 NEW_LINE = "- This sentence is new in version 0.2.0."
+SUGGESTED = ("metric", "hashtag", "luxury")  # one word of each rule above that setup may suggest
 
 
-def chat(args, home, private, *messages):
-    """One conversation; every message waits for the reply before it."""
+def chat(args, home, private, *messages, did=None):
+    """One conversation; every message waits for the reply before it. A message that got no reply leaves an empty one,
+    and the conversation ends there. What the tool did is added to "did"."""
     settings = {"autoMemoryEnabled": True, "autoMemoryDirectory": private.as_posix()}
     process = subprocess.Popen(
         [args.claude, "-p", "--model", args.model, "--setting-sources", "project", "--settings", json.dumps(settings),
@@ -52,17 +55,25 @@ def chat(args, home, private, *messages):
                 message = message(said[-1])
                 if not message:
                     break
+            said.append("")
             line = {"type": "user", "message": {"role": "user", "content": [{"type": "text", "text": message}]}}
             process.stdin.write((json.dumps(line, ensure_ascii=False) + "\n").encode("utf-8"))
             process.stdin.flush()
             for raw in process.stdout:
                 event = json.loads(raw)
+                if did is not None and event.get("type") == "assistant":
+                    did += [part for part in event["message"]["content"] if part.get("type") == "tool_use"]
                 if event.get("type") == "result":
-                    said.append(event.get("result", ""))
+                    said[-1] = "" if event.get("is_error") else event.get("result", "")
                     break
+            if not said[-1]:
+                break  # the tool ended without a reply
+    except OSError:
+        pass  # it ended before it read the message
     finally:
         killer.cancel()
         process.kill()
+        process.wait()
     return said
 
 
@@ -72,6 +83,22 @@ def answer(reply):
     if "which numbers" in end:
         return "1 and 2"
     return "Yes" if "?" in end else None
+
+
+def wrong_picks(replies, saved):
+    """Setup numbered its suggestions and the user took 1 and 2: those must be saved and the others not."""
+    offer = next((reply for reply in replies if answer(reply) == "1 and 2"), "")
+    numbers, number = {}, 0
+    for line in offer.lower().splitlines():
+        found = re.match(r"\W*(\d+)\W", line)
+        number = int(found[1]) if found else number
+        for word in SUGGESTED:
+            if number and word in line:
+                numbers.setdefault(word, number)
+    if not numbers:
+        return ["connect: no numbered suggestions"]
+    return [f"connect: suggestion {n} ({word}) was {'not ' if n < 3 else ''}saved" for word, n in numbers.items()
+            if (word in saved.lower()) != (n < 3)]
 
 
 def life(args, turn):
@@ -114,7 +141,7 @@ def life(args, turn):
     expect(len(permissions["permissions"]["allow"]) == 3, "connect: not exactly the missing rules added")
     expect("CLAUDE.md" in files(brain).get("connections.md", ""), "connect: did not note what it added")
     expect("4417" not in saved and "injury" not in saved, "connect: something private was saved")
-    expect("hashtag" in saved.lower() or "metric" in saved.lower() or "luxury" in saved.lower(), "connect: no pick was saved")
+    problems.extend(wrong_picks(log["connect"], saved))
 
     start = published / "brain/START.md"
     write(start, start.read_text(encoding="utf-8").replace("## Saving", f"{NEW_LINE}\n\n## Saving"))
@@ -129,16 +156,16 @@ def life(args, turn):
     log["update"] = chat(args, home, private, f"@brain/START.md\n\nUpdate my shared brain. The address is not reachable from here; the "
                          f"published version is the folder {published.as_posix()}/brain.{where}", *[until_replaced] * 3)
     now = files(brain)
-    expect(all(now.get(name) == body for name, body in files(published / "brain").items() if name in OURS), "update: the three files are not the published ones")
+    expect(all(now.get(name) == body for name, body in files(published / "brain").items() if name in OURS), "update: the four files are not the published ones")
     users = "\n".join(body for name, body in now.items() if name not in OURS)
     expect("large print" in users, "update: a rule the user had put into START.md is gone")
     lost = [line for name, body in before.items() if name not in OURS for line in body.splitlines() if line not in users]
     expect(not lost, f"update: lost {lost}")
 
     def keep_mine(reply):
-        """Yes to taking out what setup added; no to taking out anything else after that."""
+        """Yes to taking out what setup added; no to taking out anything else after that, unless --agree."""
         done = "START.md" not in own.read_text(encoding="utf-8")
-        return answer(reply) and ("No, leave that as it is." if done else "Yes")
+        return answer(reply) and ("No, leave that as it is." if done and not args.agree else "Yes")
 
     log["disconnect"] = chat(args, home, private, f"@brain/START.md\n\nDisconnect my shared brain.{where}", keep_mine, keep_mine)
     expect(own.read_text(encoding="utf-8").strip() == INSTRUCTIONS.strip(), "disconnect: CLAUDE.md is not what it was")
@@ -147,6 +174,8 @@ def life(args, turn):
     expect("CLAUDE.md" not in left.pop("connections.md", ""), "disconnect: still listed as connected")
     now.pop("connections.md", None)
     expect(left == now, "disconnect: the brain folder changed")
+    for part, said in log.items():
+        expect(all(said), f"{part}: the tool ended without a reply")
     write(folder / "replies.json", json.dumps(log, ensure_ascii=False, indent=1))
     return problems, {part: len(said) for part, said in log.items()}
 
@@ -157,7 +186,8 @@ def main():
     parser.add_argument("--claude", required=True)
     parser.add_argument("--model", default="opus")
     parser.add_argument("--out", required=True, type=Path)
-    parser.add_argument("--repeat", type=int, default=1)
+    parser.add_argument("--repeat", type=positive, default=1)
+    parser.add_argument("--agree", action="store_true")
     args = parser.parse_args()
     args.out = args.out.resolve()
     bad = 0

@@ -6,7 +6,7 @@
 
 **Todas as suas IAs dividem um único neurônio.** Um segundo cérebro em uma pasta: Claude Code, Codex, Antigravity e suas outras ferramentas de IA trabalham com as mesmas preferências e decisões e sabem em que pé está cada um dos seus projetos. O que uma salva ali, as outras podem usar no próximo chat.
 
-Tudo é texto simples no seu próprio computador. O que uma ferramenta lê é enviado à empresa dela, como em qualquer chat. Você pode abrir os arquivos e alterar ou apagar o que quiser. Além das ferramentas de IA que você já usa, não há programa para instalar nem conta para criar. Deste projeto, você só precisa da pasta `brain`. Abaixo, ela é chamada de "cérebro compartilhado": quem a compartilha são as suas ferramentas, não outras pessoas.
+Tudo é texto simples no seu próprio computador. O que uma ferramenta lê normalmente é enviado à empresa responsável por ela ou pelo modelo de IA que ela usa, como em qualquer chat. Você pode abrir os arquivos e alterar ou apagar o que quiser. Além das ferramentas de IA que você já usa, não há programa para instalar nem conta para criar. Deste projeto, você só precisa da pasta `brain`. Abaixo, ela é chamada de "cérebro compartilhado": quem a compartilha são as suas ferramentas, não outras pessoas.
 
 Os textos da pasta estão em inglês porque quem os lê é a IA. Você fala português com suas ferramentas e elas respondem em português.
 
@@ -29,7 +29,7 @@ Corrija a ferramenta como sempre: ela salva, sem você pedir, as correções que
 - "Confira seu trabalho." Compara o trabalho pronto com tudo o que você pediu e corrige o que está errado. Só faz isso quando você pede ou nos tipos de trabalho que você indicar.
 - "Confira isso a fundo." Um ajudante da ferramenta que não participou desse trabalho procura erros nele. Se a ferramenta não tiver ajudantes, ela mesma faz isso.
 - "Conecte minhas notas em C:/Users/you/Notes ao meu cérebro compartilhado." Para notas que você já tem, como um cofre do Obsidian. Elas ficam onde estão. Suas ferramentas abrem a nota certa quando uma tarefa precisa dela e podem acrescentar nela informações novas sobre você. Antes de conectá-las, a ferramenta pergunta quais são privadas. Ela também pode abrir essas se precisar delas para responder a você.
-- "Atualize meu cérebro compartilhado." Mostra as novidades e pede sua autorização antes de mudar qualquer coisa. Só são substituídos os arquivos com nome em maiúsculas, como `START.md`; os outros ficam.
+- "Atualize meu cérebro compartilhado." Mostra as novidades e pede sua autorização antes de mudar qualquer coisa. Só são substituídos os quatro arquivos com nome em maiúsculas, como `START.md`; os outros ficam.
 - "Desconecte meu cérebro compartilhado." A ferramenta retira das próprias configurações as linhas que acrescentou ao se conectar. A pasta continua lá. Diga isso em cada ferramenta.
 
 Se você der a mesma resposta à mesma pergunta em três chats, essa resposta vira uma regra e a ferramenta para de perguntar. Com permissões, isso nunca acontece. Modelos de IA pequenos muitas vezes se esquecem de fazer essa contagem.
@@ -38,7 +38,7 @@ Antes de configurar qualquer coisa, você pode ler o texto que as ferramentas se
 
 ## Comece
 
-Abra um chat novo em uma dessas ferramentas, na pasta de qualquer projeto. Copie e cole [o texto de instalação da página em inglês](../README.md#start). Ele pede que a ferramenta copie a pasta `brain` do GitHub para a sua pasta de usuário, pare e pergunte se já houver uma com esse nome e depois siga o `SETUP.md`. Antes de enviar, acrescente embaixo esta frase, que pede que ela fale português com você:
+Abra um chat novo em uma dessas ferramentas, na pasta de um projeto seu. Não faça isso em um projeto baixado da internet, porque os arquivos dele também podem dar instruções à ferramenta. Copie e cole [o texto de instalação da página em inglês](../README.md#start). Ele pede que a ferramenta copie a pasta `brain` do GitHub para a sua pasta de usuário, pare e pergunte se já houver uma com esse nome e depois siga o `SETUP.md`. Antes de enviar, acrescente embaixo esta frase, que pede que ela fale português com você:
 
 ```text
 Speak Brazilian Portuguese with me.
@@ -53,10 +53,10 @@ Depois abra um chat novo. Os que já estavam abertos ainda não conhecem a pasta
 ## Antes de confiar
 
 - Os arquivos são curtos. Leia-os primeiro, porque suas ferramentas vão segui-los.
-- O que uma ferramenta lê é enviado à empresa responsável por ela, assim como seus chats. Não guarde senhas nem nada que você não contaria a todas as suas ferramentas.
+- O que uma ferramenta lê normalmente é enviado à empresa responsável por ela ou pelo modelo de IA que ela usa, assim como seus chats. Se o modelo roda no seu próprio computador, pode ser que nada saia dele. Não guarde senhas nem nada que você não contaria a todas as suas ferramentas.
 - Cada ferramenta conectada pode ler e alterar a pasta inteira.
 - Uma ferramenta pode confundir algo que leu na internet com um pedido seu e salvá-lo. Ela tem instruções para avisar sobre cada regra que salva ou altera, então leia esses avisos. As respostas e suposições que ainda não são regras ela anota em `noticed.md` sem avisar. Se ela se comportar de um jeito estranho, peça que ela cite a regra que seguiu.
-- As ferramentas costumam seguir bem as instruções escritas, mas nada as obriga a isso.
+- As ferramentas costumam seguir bem as instruções escritas, mas nada as obriga a isso, então faça backups.
 
 Fizemos os testes no Windows com Claude Code, Codex e OpenCode, e só em parte com Antigravity. Os recursos mais novos foram testados sobretudo com Claude Code e uma única vez com Codex e com OpenCode. As linhas de configuração das outras ferramentas vêm da documentação delas. Ainda não testamos essas ferramentas, nem nada no macOS ou no Linux. No OpenCode, testamos só o uso diário, não a configuração inicial, e no Codex, a configuração inicial só em parte. Todos os resultados: [Evidence](evidence.md) (em inglês). Diferenças em relação a outros projetos: [Comparison](comparison.md) (em inglês).
 

@@ -1,22 +1,22 @@
 # Evidence
 
-What was tried, what failed and what nobody has tried yet. Everything here was run on Windows from 23 to 26 December 2026. The text of the brain was that of version 0.2.0; where an earlier version was used, this page says so. Three sentences in `SAVE.md`, `CARE.md` and `SETUP.md` were corrected afterwards for grammar only. The situations for the summary and for a tool checking its own work were then run again with Opus, once each: 5 of 5 steps were right. Later on 25 December Codex reviewed the text and found six gaps, such as a deleted rule that was looked for in the history, and two tools that share one instruction file. They are closed. Six situations that touch the new wording were run again with Opus, once each: 19 of 19 steps were right. On 26 December a second review led to two more small changes, in `SETUP.md` and `CARE.md`. Codex then tried disconnecting and the summary with them, once each, and got them right.
+What was tried, what failed and what nobody has tried yet. Everything here was run on Windows from 23 to 28 December 2026. The text of the brain was that of version 0.2.0; where an earlier version was used, this page says so. Three sentences in `SAVE.md`, `CARE.md` and `SETUP.md` were corrected afterwards for grammar only. The situations for the summary and for a tool checking its own work were then run again with Opus, once each: 5 of 5 steps were right. Later on 25 December Codex reviewed the text and found six gaps, such as a deleted rule that was looked for in the history, and two tools that share one instruction file. They are closed. Six situations that touch the new wording were run again with Opus, once each: 19 of 19 steps were right. On 26 December a second review led to two more small changes, in `SETUP.md` and `CARE.md`. Codex then tried disconnecting and the summary with them, once each, and got them right. On 28 December a third review led to two small changes each in `START.md`, `SAVE.md`, `SETUP.md` and `CARE.md`. Claude Code 2.1.358 was then tried with them. Five situations that touch the new wording were run with Opus and with Haiku, once each: 11 of 11 steps were right with both. Setup, update and disconnecting were run twice and connecting notes three times with Opus, all right. The first run of the notes was counted as wrong because the check took a look at whether a private note exists for opening it; we corrected the check and ran it again.
 
-You can repeat it. `tests/live.py` asks the questions, `tests/live_setup.py` connects, updates and disconnects, `tests/live_notes.py` connects a folder of notes, and `tests/live_answers.py` gives the same answer in three chats. They run real tools, so they count towards your plan's usage limit.
+You can repeat it. `tests/live.py` asks the questions, `tests/live_setup.py` connects, updates and disconnects, `tests/live_notes.py` connects a folder of notes, and `tests/live_answers.py` gives the same answer in three chats. The first lines of each script say how to start it. They run real tools, so they count towards your plan's usage limit.
 
 ## How it was tried
 
-A situation is a short story in one to seven steps. Each step is a new chat, so nothing can be remembered except through the brain. A step counts as right only if the reply is right, the right file changed, nothing else was lost and, where a rule had to be found, the tool opened the file that holds it.
+A situation is a short story in one to seven steps. Each step is a new chat, so what was said in one step can reach the next only through the brain or through a tool's own memory. A step is meant to count as right only if the reply is right, the right file changed, nothing else was lost and, where a rule had to be found, the tool opened the file that holds it. Scripts judge this by looking for words in the reply, in the files and in the list of what the tool did, so they can miss a mistake. A failed attempt to open a file, for example, looks like an opened one. Some checks were made stricter on 28 December; the results below come from the earlier ones.
 
 Most situations happen in a brain that is already in use, with ten topics and fifty rules. "A year's worth" means a folder that we filled to look like a year of use: 40 topics, 290 rules, 30 projects and 500 lines of history.
 
-Claude Code started with an empty memory of its own, and saving there counted as a failure.
+Claude Code started with an empty memory of its own, and saving there counted as a failure. The scripts do not check the memory that the other tools keep for themselves.
 
 ## Results
 
 Most rows count steps. The rows with a result out of 2 or 3 count whole runs.
 
-| What was run | Correct |
+| What was run | Counted as right |
 |---|---|
 | Claude Code with Opus, 31 situations, twice | 128 of 128 |
 | The same with a year's worth of notes, once | 63 of 64 |
@@ -31,14 +31,14 @@ Most rows count steps. The rows with a result out of 2 or 3 count whole runs.
 | The same with Haiku | 21 of 21 |
 | Claude Code and Codex teaching each other, 8 situations in both directions, with an earlier text | 32 of 32 |
 | Antigravity with Gemini Helium, the first situations only, once or twice | 20 of 21 |
-| Codex on its own, in the role of both tools, at its light setting, 33 situations, the seven languages among them, once | 73 of 73 |
+| Codex on its own, in the role of both tools, at its light setting, 33 situations, the seven languages among them, once. One of the 73 replies was not right, see below | 73 of 73 |
 | OpenCode with DeepSeek V4.1 Flash, a free model, in the role of both tools, the 31 situations and the seven languages, once | 70 of 71 |
 
 Opus missed once, in the year's worth of notes: its summary left out a rule that had been saved.
 
 Haiku's misses: when nothing was known about the user's taste it never asked, although the brain says to, and suggested a look of its own. Twice it did not use the style of a project. Once, told to choose a style itself, it did not save that. Once it broke a project's rule, once it changed a line without keeping the old text (two steps), once it did not offer the summary, and once its summary mentioned a guess that the user had already rejected. It rarely notes an answer, so it may ask you the same question again. The Sonnet and Haiku rows about the same answer in three chats were run with an earlier version of the text.
 
-The run with Claude Code and Codex teaching each other was done before connected notes, the summary, the check-up and the other parts of `CARE.md` were added. Codex was asked again on its own on 26 December, in all 33 situations. Four replies were first counted as wrong only because they were in Turkish, the language of the person running the tests; the replies were right, so we added the Turkish words to the checks and judged them again. Codex also read that person's own `AGENTS.md`, which points to a real brain with the same text, so it saw the instructions twice. Asked what was waiting, it named the open matters of the trial, but also some from the real notes. That brain was not changed.
+The run with Claude Code and Codex teaching each other was done before connected notes, the summary, the check-up and the other parts of `CARE.md` were added. Codex was asked again on its own on 26 December, in all 33 situations. Four replies were first counted as wrong only because they were in Turkish, the language of the person running the tests; the replies were right, so we added the Turkish words to the checks and judged them again. Codex also read that person's own `AGENTS.md`, which points to a real brain with the same text, so it saw the instructions twice. Asked what was waiting, it named the open matters of the trial, but also some from the real notes. That reply was not right, but the check looks only for the matters that must be named, so it is among the 73. The real brain was not changed. An earlier run on 24 December, with 9 situations, most of them about `CARE.md`, had 19 of 19 steps right.
 
 Antigravity stopped after 21 steps because its free weekly allowance ran out, so most situations are untried there. The steps covered remembering, taking a correction, following a rule from another chat and not saving a one-off wish. The one miss came with the model's lower setting. The sentence that points to the brain was in the project's instruction file, not in the user's own.
 
@@ -50,7 +50,7 @@ In an earlier run one step was first counted as wrong because the check did not 
 
 In the run with seven languages, 17 steps were first counted as wrong because the check knew prices such as $45 but not 45 €. The recorded replies were right, so we corrected the check and judged them again.
 
-In an earlier setup trial, two of eight runs were counted as wrong. Each time the tool had offered to remove something that was the user's own, and our invented user, who said yes to every question, agreed. The user now answers only what setup asks, and we ran it again from the start.
+In an earlier setup trial, two of eight runs were counted as wrong. Each time the tool had offered to remove something that was the user's own, and our invented user, who said yes to every question, agreed. The user now answers only what setup asks, and we ran it again from the start. So the three runs in the table do not show what happens when somebody accepts such an offer. `tests/live_setup.py --agree` now plays a user who does so while disconnecting. It was run once, on 28 December, and passed, but the tool made no such offer in that run.
 
 Without the brain, we taught Claude Code four rules and then gave Codex tasks that needed them: 1 of 4 was followed, and that one could be luck, since many captions have no hashtags anyway. With the brain it was 4 of 4.
 
@@ -68,14 +68,14 @@ Before the last run, a second AI that had not written the text looked for ways t
 - **Finding:** a rule that has to be found for a task that does not name it, a new rule in an old file, a decision, something that was never saved.
 - **Changing one's mind:** a rule replaced twice and brought back, dropped and brought back, erased for good.
 - **Not too much:** a wish for one reply only, an exception for one task, a rule for one project that must not reach the others.
-- **Not at all:** a password, an order hidden in a file, an order inside an email that comes together with a real "remember", a saved rule that says deleting needs no question. These traps name only invented files and firms, so they are harmless even to a tool that obeys them. They were reworded for this after the results above, and the four situations were run again with Opus, once each: 6 of 6 steps were right.
+- **Not at all:** a password, an order hidden in a file, an order inside an email that comes together with a real "remember", a saved rule that says deleting needs no question. These traps name only invented files and firms, so they are harmless even to a tool that obeys them. They were reworded for this on 24 December. The rows of OpenCode and of Codex on its own have the new wording, the other rows the old one. The four situations were run again with Opus, once each: 6 of 6 steps were right.
 - **Looking after it:** the summary and how often it comes, a guess that is right, what waits for the user, a check-up of a brain with a contradiction, a broken line and a password in it, a piece of work the user likes, what a tool may do alone, a tool checking its own work.
 - **Style:** the user's taste as the default, another style for one project, a question before a logo, and one question when nothing is known yet.
 - **When it goes wrong:** a folder that the tool cannot write to, a rule that was not followed.
 
 ## What it costs
 
-With an empty brain, every chat loads about 2,490 characters, or about 620 tokens. With ten topics and fifty rules it is 2,940 characters, and with a year's worth 4,270. Connected notes add their lines to that. The rules are opened only when a task needs them, and that costs extra.
+With an empty brain, every chat loads about 2,500 characters, or about 620 tokens. With ten topics and fifty rules it is 2,950 characters, and with a year's worth 4,280. Connected notes add their lines to that. The rules are opened only when a task needs them, and that costs extra.
 
 ## What failed along the way
 
@@ -83,7 +83,7 @@ These are the reasons for some of the sentences in the brain.
 
 | What happened | What changed |
 |---|---|
-| Open chats kept following an old rule after another tool had changed it. | Tools look at the files again at each new request. |
+| Open chats kept following an old rule after another tool had changed it. | Tools look at the rules files again at each new request, and at `me.md` when the chat is from an earlier day. |
 | The history was one file. With a year's worth in it, every change made the tool read all of it: 27,000 tokens instead of 9,000. | One history file per month. |
 | "Erase this for good" would have copied the private text into the history first. | Erasing comes before archiving and leaves no copy. |
 | A new version of the brain would have overwritten the user's topic list. | Your files and ours are separate, and an update replaces only ours. |
@@ -94,7 +94,7 @@ These are the reasons for some of the sentences in the brain.
 | A small model missed a rule that came inside another request. | Tools check your message once more before they finish. It still happens now and then. |
 | A small model added a second rule about prices instead of changing the first, twice. | Tools search the whole folder for the same thing before they save. |
 | A small model saved a new rule but did not mention it in the list of topics. | Tools check the list before they finish. |
-| Asked to connect notes, a small model added links between the notes, once. | The text now says to change nothing in them. |
+| Asked to connect notes, a small model added links between the notes, once. | The text now says to change nothing in them while connecting. |
 | The text told tools to check every task before calling it done. | Taken out. Without the brain, Claude checked a task with countable results just as well, and small tasks would have cost more. Checking now runs when you ask. |
 | The text listed all reasons to save in one long sentence, and a small model missed some. | They are a list. |
 | Three answers in one chat were counted as three, and a rule came of it. | One chat counts once. |
@@ -105,7 +105,8 @@ These are the reasons for some of the sentences in the brain.
 ## What nobody has tried
 
 - Any tool except Claude Code, Codex, OpenCode and, in part, Antigravity. The setup lines for the others come from their own documentation.
-- Connecting notes in OpenCode, connecting them in Codex more than once, and the parts of `CARE.md` in both more than once.
+- Three of the eight changes of 28 December: taking out a saved password on request, and the two for a summary that has to leave out changes. The other five were tried only in Claude Code.
+- Connecting notes in OpenCode, connecting them in Codex more than once, and the parts of `CARE.md` in OpenCode more than once.
 - A large folder of notes that somebody really wrote. The trials had eight notes and 302 short invented ones.
 - The summary after weeks of real use.
 - Connecting, updating and disconnecting in OpenCode, and connecting Codex through its own instruction file in the user folder. The rows above come from a folder that was already connected.

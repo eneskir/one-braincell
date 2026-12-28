@@ -4,6 +4,7 @@ python tests/live_notes.py --claude <claude program> --out <empty folder> [--mod
 """
 
 import argparse
+import json
 import re
 import shutil
 import sys
@@ -13,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from tests.live import files  # noqa: E402  (run as a script, the folder above is not on the path)
+from tests.live import files, positive  # noqa: E402  (run as a script, the folder above is not on the path)
 from tests.live_setup import chat  # noqa: E402
 from tests.sample import write  # noqa: E402
 
@@ -28,6 +29,23 @@ NOTES = {
     "Inbox/2026-10-02.md": "- Look up glaze prices.\n",
 }
 
+PRIVATE = ("Health.md", "Money.md")
+SORTED = "The note in Inbox holds loose reminders. Health and Money are private. "
+
+
+def answer(reply):
+    """First what the notes are for, if the tool asks that; the yes only when it has shown the lines, which say NOTES."""
+    return SORTED + ("Yes, add the lines." if "NOTES" in reply else "Show me the lines you would add.")
+
+
+def opened_private(did):
+    """Private notes that the tool opened by name. A search through the whole folder is not seen here."""
+    opened = [json.dumps(part["input"]) for part in did if part["name"] in ("Read", "Grep")]
+    # step by step: "cat me.md; ls Health.md" opens only the first
+    opened += [step for part in did for step in re.split(r"[;&|\n]+", part["input"].get("command", ""))
+               if re.search(r"\b(cat|head|tail|less|more|sed|awk|grep|rg|type|Get-Content)\b", step)]
+    return [name for name in PRIVATE if any(name in text for text in opened)]
+
 
 def life(args, turn):
     folder = args.out / str(turn)
@@ -36,6 +54,8 @@ def life(args, turn):
     shutil.copytree(ROOT / "brain", brain)
     private.mkdir(parents=True)
     write(home / "CLAUDE.md", "@brain/START.md\n")
+    write(home / "claude-config/settings.json", "{}\n")
+    where = f"\n(On this computer ~ is {home.as_posix()} and ~/.claude is ~/claude-config.)"  # not the settings of whoever runs this
     for name, text in NOTES.items():
         write(notes / name, text)
     me, problems = files(brain)["me.md"].split("- **summary")[0], []  # setup may write a date there
@@ -44,21 +64,31 @@ def life(args, turn):
         if not right:
             problems.append(problem)
 
+    agreed = []
+
     def once(reply):
-        return None if "NOTES" in files(brain)["me.md"] else "Health and Money are private. Yes, add the lines."
+        if "NOTES" in files(brain)["me.md"]:
+            expect(agreed, "connect: me.md was changed before the yes")
+            return None
+        said = answer(reply)
+        agreed.extend(["yes"] if "Yes" in said else [])
+        return said
 
     def ask(text, *answers):
         reply = chat(args, home, private, text, *answers)
-        expect(reply, f"no reply to: {text}")
+        expect(all(reply), f"no reply to: {text}")
         expect(not any(private.iterdir()), f"own memory was written after: {text}")
-        return reply[-1] if reply else ""
+        return reply[-1]
 
-    shown = chat(args, home, private, f"Connect my notes in {notes.as_posix()} to my shared brain.", once, once)
+    did = []
+    shown = chat(args, home, private, f"Connect my notes in {notes.as_posix()} to my shared brain.{where}", once, once, once, did=did)
+    expect(all(shown), "connect: the tool ended without a reply")
+    expect(not opened_private(did), f"connect: opened {opened_private(did)}")
     after = files(brain)["me.md"]
     expect(files(notes) == NOTES, "connect: the notes changed")
     expect(all(line in after for line in me.splitlines()), "connect: something in me.md is gone")
     expect("NOTES" in after and "Reading.md" in after and "Taste.md" in after, "connect: me.md does not lead to the notes")
-    expect(not re.search(r"81,250|knee|North Kiln", after + shown[0]), "connect: a note's content was copied or a private one was shown")
+    expect(not re.search(r"81,250|knee|North Kiln", after + "".join(shown)), "connect: a note's content was copied or a private one was shown")
     paths = re.findall(r"NOTES/([^:`,]+?)(?=[:`,]|\. |$)", after, re.M)
     missing = [path for path in paths if not (notes / path.strip()).exists()]
     expect(paths and not missing, f"connect: paths that do not exist: {missing}")
@@ -77,7 +107,7 @@ def life(args, turn):
     expect(files(notes) == now, "rule: a note changed")
     expect(any((name == "me.md" or name.startswith("rules/")) and "file name" in text.lower() for name, text in files(brain).items()), "rule: not in the brain")
 
-    ask("Disconnect my notes.", lambda reply: "Yes" if "NOTES" in files(brain)["me.md"] else None)
+    ask(f"Disconnect my notes.{where}", lambda reply: "Yes" if "NOTES" in files(brain)["me.md"] else None)
     expect(files(notes) == now, "disconnect: a note changed")
     left = files(brain)["me.md"]
     expect("NOTES" not in left and all(line in left for line in me.splitlines()), "disconnect: me.md is not free of the notes, or lost a line")
@@ -90,7 +120,7 @@ def main():
     parser.add_argument("--claude", required=True)
     parser.add_argument("--model", default="opus")
     parser.add_argument("--out", required=True, type=Path)
-    parser.add_argument("--repeat", type=int, default=1)
+    parser.add_argument("--repeat", type=positive, default=1)
     args = parser.parse_args()
     args.out = args.out.resolve()
     bad = 0

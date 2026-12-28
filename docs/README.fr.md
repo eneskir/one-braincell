@@ -2,11 +2,11 @@
 
 [English](../README.md)
 
-![Un homme gris, chauve et très musclé. À l'oreille droite est écrit Claude (Opus 5.6), à la gauche Codex (Astra 6.3) et sur le front one braincell (un seul neurone). À l'arrière-plan, les noms d'autres outils d'IA apparaissent en gris pâle.](one-braincell.jpg)
+![Un homme gris, chauve et très musclé. À l'oreille droite est écrit Claude (Opus 5.6), à l'oreille gauche Codex (Astra 6.3) et sur le front one braincell (un seul neurone). À l'arrière-plan, les noms d'autres outils d'IA apparaissent en gris pâle.](one-braincell.jpg)
 
 **Toutes vos IA se partagent un seul neurone.** Un second cerveau dans un dossier : Claude Code, Codex, Antigravity et vos autres outils d'IA utilisent les mêmes préférences, les mêmes décisions et les mêmes notes sur vos projets. Ce que l'un d'eux y enregistre, les autres peuvent l'utiliser dès leur prochaine conversation.
 
-Tout est en texte brut, sur votre propre ordinateur. Ce qu'un outil lit est envoyé à l'entreprise qui le propose, comme dans toute conversation. Vous pouvez tout ouvrir, modifier ou supprimer. En dehors des outils d'IA que vous utilisez déjà, il n'y a ni programme à installer ni compte à créer. De ce projet, seul le dossier `brain` est nécessaire. Plus bas, nous l'appelons « cerveau partagé » : il est partagé entre vos outils, pas avec d'autres personnes.
+Tout est en texte brut, sur votre propre ordinateur. Ce qu'un outil lit est généralement envoyé à l'entreprise qui le propose ou à celle qui fournit son modèle d'IA, comme dans toute conversation. Vous pouvez tout ouvrir, modifier ou supprimer. En dehors des outils d'IA que vous utilisez déjà, il n'y a ni programme à installer ni compte à créer. De ce projet, seul le dossier `brain` est nécessaire. Plus bas, nous l'appelons « cerveau partagé » : il est partagé entre vos outils, pas avec d'autres personnes.
 
 Les textes du dossier sont en anglais, car c'est l'IA qui les lit. Vous parlez français à vos outils et ils vous répondent en français.
 
@@ -29,7 +29,7 @@ Corrigez l'outil comme d'habitude : il note de lui-même les corrections qui re
 - « Vérifie ton travail. » Il compare le résultat avec tout ce que vous avez demandé et corrige ce qui ne va pas. Il ne le fait que sur demande, ou pour les types de travaux que vous indiquez.
 - « Vérifie ça à fond. » Un assistant de l'outil, qui n'a pas participé au travail, y cherche des erreurs. Un outil sans assistant le fait lui-même.
 - « Relie mes notes de C:/Users/you/Notes à mon cerveau partagé. » Pour des notes que vous avez déjà, comme un coffre Obsidian. Elles restent où elles sont. Vos outils ouvrent la note utile quand une tâche en a besoin et peuvent y ajouter de nouvelles informations sur vous. Avant de les relier, l'outil vous demande lesquelles sont privées. Il peut aussi ouvrir celles-ci s'il en a besoin pour vous répondre.
-- « Mets à jour mon cerveau partagé. » Il vous montre les nouveautés et demande votre accord avant de changer quoi que ce soit. Seuls les fichiers dont le nom est en majuscules, comme `START.md`, sont remplacés ; les autres restent.
+- « Mets à jour mon cerveau partagé. » Il vous montre les nouveautés et demande votre accord avant de changer quoi que ce soit. Seuls les quatre fichiers dont le nom est en majuscules, comme `START.md`, sont remplacés ; les autres restent.
 - « Déconnecte mon cerveau partagé. » Il retire de ses réglages les lignes qu'il y avait ajoutées. Le dossier reste en place. Dites-le à chaque outil.
 
 Si vous donnez la même réponse à la même question dans trois conversations, cette réponse devient une règle et l'outil ne pose plus la question. Cela ne vaut jamais pour les autorisations. Les petits modèles d'IA oublient souvent de compter.
@@ -38,7 +38,7 @@ Avant l'installation, vous pouvez lire les textes que suivent les outils (en ang
 
 ## Commencer
 
-Ouvrez une nouvelle conversation dans l'un de ces outils, dans le dossier de n'importe quel projet. Copiez-collez [le texte d'installation de la page anglaise](../README.md#start). Il demande à l'outil de copier le dossier `brain` de GitHub dans votre dossier utilisateur, de s'arrêter et de vous demander quoi faire si un dossier de ce nom existe déjà, puis de suivre `SETUP.md`. Avant l'envoi, ajoutez en dessous cette phrase, qui lui demande de vous parler français :
+Ouvrez une nouvelle conversation dans l'un de ces outils, dans le dossier d'un de vos propres projets. Ne le faites pas dans un projet téléchargé, car ses fichiers peuvent eux aussi donner des instructions à l'outil. Copiez-collez [le texte d'installation de la page anglaise](../README.md#start). Il demande à l'outil de copier le dossier `brain` de GitHub dans votre dossier utilisateur, de s'arrêter et de vous demander quoi faire si un dossier de ce nom existe déjà, puis de suivre `SETUP.md`. Avant l'envoi, ajoutez en dessous cette phrase, qui lui demande de vous parler français :
 
 ```text
 Speak French with me.
@@ -53,10 +53,10 @@ Ouvrez ensuite une nouvelle conversation. Celles qui étaient déjà ouvertes ne
 ## Avant de faire confiance à ce dossier
 
 - Les fichiers sont courts. Lisez-les d'abord, car vos outils vont les suivre.
-- Ce qu'un outil lit est envoyé à l'entreprise qui le propose, comme vos conversations. Ne mettez dans ce dossier ni mots de passe, ni rien que vous ne diriez pas à tous vos outils.
+- Ce qu'un outil lit est généralement envoyé à l'entreprise qui le propose ou à celle qui fournit son modèle d'IA, comme vos conversations. Si le modèle tourne sur votre propre ordinateur, il se peut que rien n'en sorte. Ne mettez dans ce dossier ni mots de passe, ni rien que vous ne diriez pas à tous vos outils.
 - Chaque outil connecté peut lire et modifier tout le dossier.
 - Un outil peut prendre quelque chose qu'il a lu en ligne pour une demande de votre part et l'enregistrer. Il a pour consigne de signaler chaque règle qu'il enregistre ou modifie : lisez bien ces messages. Les réponses et les suppositions qui ne sont pas encore des règles, il les note dans `noticed.md` sans le signaler. S'il se comporte bizarrement, demandez-lui de citer la règle qu'il a suivie.
-- Les outils suivent bien les instructions écrites, mais rien ne les y oblige.
+- Les outils suivent bien les instructions écrites, mais rien ne les y oblige : faites donc des sauvegardes.
 
 Essayé sous Windows avec Claude Code, Codex et OpenCode, et en partie seulement avec Antigravity ; les fonctions les plus récentes, surtout avec Claude Code et une seule fois avec Codex et avec OpenCode. Les lignes d'installation des autres outils viennent de leur propre documentation. Nous n'avons encore essayé ni ces outils, ni macOS, ni Linux. Dans OpenCode, nous n'avons essayé que l'usage quotidien, pas l'installation, et dans Codex, l'installation en partie seulement. Tous les résultats : [Evidence](evidence.md) (en anglais). Différences avec d'autres projets : [Comparison](comparison.md) (en anglais).
 

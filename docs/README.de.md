@@ -6,7 +6,7 @@
 
 **Alle deine KIs teilen sich eine einzige Gehirnzelle.** Ein zweites Gehirn in einem Ordner: Claude Code, Codex, Antigravity und deine anderen KI-Tools nutzen dieselben Notizen: wie du arbeiten willst, was du entschieden hast und wie weit deine Projekte sind. Was ein Tool in diesem Ordner speichert, können die anderen in ihrem nächsten Chat nutzen.
 
-Der Ordner enthält nur Text und liegt auf deinem eigenen Computer. Was ein Tool daraus liest, geht wie deine Chats an die Firma dahinter. Du kannst jede Datei öffnen, ändern oder löschen. Außer den KI-Tools, die du schon nutzt, brauchst du kein weiteres Programm und kein weiteres Konto. Von diesem Projekt brauchst du nur den Ordner `brain`. Er ist unten mit dem „gemeinsamen Gehirn“ gemeint: Deine Tools nutzen ihn gemeinsam, mit anderen Menschen wird er nicht geteilt.
+Der Ordner enthält nur Text und liegt auf deinem eigenen Computer. Was ein Tool daraus liest, geht wie deine Chats normalerweise an die Firma hinter dem Tool oder hinter seinem KI-Modell. Du kannst jede Datei öffnen, ändern oder löschen. Außer den KI-Tools, die du schon nutzt, brauchst du kein weiteres Programm und kein weiteres Konto. Von diesem Projekt brauchst du nur den Ordner `brain`. Er ist unten mit dem „gemeinsamen Gehirn“ gemeint: Deine Tools nutzen ihn gemeinsam, mit anderen Menschen wird er nicht geteilt.
 
 Die Texte im Ordner sind auf Englisch, weil die KI sie liest. Du sprichst mit deinen Tools Deutsch, und sie antworten dir auf Deutsch.
 
@@ -29,7 +29,7 @@ Korrigiere ein Tool wie gewohnt. Korrekturen, die du sonst wiederholen müsstest
 - „Prüf deine Arbeit.“ Vergleicht das Ergebnis mit allem, was du verlangt hast, und korrigiert, was nicht stimmt. Das passiert nur, wenn du darum bittest, oder bei Arten von Aufgaben, die du dafür festgelegt hast.
 - „Prüf es streng.“ Ein Helfer des Tools, der an der Arbeit nicht beteiligt war, sucht darin nach Fehlern. Ein Tool ohne Helfer macht das selbst.
 - „Verbinde meine Notizen in C:/Users/you/Notes mit dem gemeinsamen Gehirn.“ Für Notizen, die du schon hast, zum Beispiel einen Obsidian-Vault. Sie bleiben, wo sie sind, und deine Tools öffnen die passende, wenn sie für eine Aufgabe gebraucht wird. Neues über dich können sie dort ergänzen. Vor dem Verbinden fragt das Tool, welche Notizen privat sind. Auch diese kann es öffnen, wenn es sie für eine Antwort an dich braucht.
-- „Aktualisiere das gemeinsame Gehirn.“ Zeigt dir, was neu ist, und fragt, bevor etwas ersetzt wird. Ersetzt werden nur die Dateien, deren Name in Großbuchstaben geschrieben ist, etwa `START.md`, alle anderen bleiben.
+- „Aktualisiere das gemeinsame Gehirn.“ Zeigt dir, was neu ist, und fragt, bevor etwas ersetzt wird. Ersetzt werden nur die vier Dateien, deren Name in Großbuchstaben geschrieben ist, etwa `START.md`, alle anderen bleiben.
 - „Trenn die Verbindung zum gemeinsamen Gehirn.“ Entfernt die Zeilen, die das Tool in seine Einstellungen geschrieben hat. Der Ordner bleibt. Sag es in jedem Tool einzeln.
 
 Gibst du in drei Chats dieselbe Antwort auf dieselbe Frage, wird daraus eine Regel, und das Tool fragt nicht mehr. Für Erlaubnisse gilt das nie. Kleine KI-Modelle vergessen das Mitzählen oft.
@@ -38,7 +38,7 @@ Die Texte, nach denen sich die Tools dabei richten, kannst du vor dem Einrichten
 
 ## Loslegen
 
-Öffne in einem dieser Tools einen neuen Chat, in einem beliebigen Projektordner. Kopiere [den Einrichtungstext von der englischen Seite](../README.md#start) und füge ihn ein. Er bittet das Tool, den Ordner `brain` von GitHub in deinen Benutzerordner zu kopieren, anzuhalten und zu fragen, falls es dort schon einen Ordner mit diesem Namen gibt, und dann `SETUP.md` zu folgen. Schreibe vor dem Absenden noch diesen Satz darunter, damit es Deutsch mit dir spricht:
+Öffne in einem dieser Tools einen neuen Chat, und zwar in einem eigenen Projektordner. Nimm kein heruntergeladenes Projekt, denn auch dessen Dateien können dem Tool Anweisungen geben. Kopiere [den Einrichtungstext von der englischen Seite](../README.md#start) und füge ihn ein. Er bittet das Tool, den Ordner `brain` von GitHub in deinen Benutzerordner zu kopieren, anzuhalten und zu fragen, falls es dort schon einen Ordner mit diesem Namen gibt, und dann `SETUP.md` zu folgen. Schreibe vor dem Absenden noch diesen Satz darunter, damit es Deutsch mit dir spricht:
 
 ```text
 Speak German with me.
@@ -53,10 +53,10 @@ Speak German with me.
 ## Bevor du dem Ordner vertraust
 
 - Die Dateien sind kurz. Lies sie zuerst, denn deine Tools richten sich danach.
-- Was ein Tool liest, geht an die Firma dahinter, genau wie deine Chats. Schreib keine Passwörter in den Ordner und nichts, was du nicht allen deinen Tools sagen würdest.
+- Was ein Tool liest, geht normalerweise an die Firma hinter dem Tool oder hinter seinem KI-Modell, genau wie deine Chats. Läuft das Modell auf deinem eigenen Computer, bleibt es möglicherweise dort. Schreib keine Passwörter in den Ordner und nichts, was du nicht allen deinen Tools sagen würdest.
 - Jedes verbundene Tool kann den ganzen Ordner lesen und ändern.
 - Ein Tool kann etwas, das es im Netz liest, für eine Anweisung von dir halten und speichern. Es soll dir jede Regel nennen, die es speichert oder ändert, also lies diese Meldung. Antworten und Vermutungen, die noch keine Regeln sind, schreibt es ohne Meldung in `noticed.md`. Verhält es sich seltsam, lass dir die Regel zitieren, der es gefolgt ist.
-- Die Tools halten sich gut an das, was im Ordner steht, aber nichts zwingt sie dazu.
+- Die Tools halten sich gut an das, was im Ordner steht, aber nichts zwingt sie dazu. Mach deshalb Backups.
 
 Ausprobiert wurde es unter Windows mit Claude Code, Codex und OpenCode und teilweise mit Antigravity, die neuesten Funktionen vor allem mit Claude Code und je einmal mit Codex und OpenCode. Die Einrichtungszeilen für die anderen Tools stammen aus deren eigener Dokumentation. Diese Tools, macOS und Linux haben wir noch nicht ausprobiert. In OpenCode haben wir nur die tägliche Nutzung ausprobiert, nicht die Einrichtung, und in Codex die Einrichtung nur zum Teil. Alle Ergebnisse: [Evidence](evidence.md) (Englisch). Unterschiede zu anderen Projekten: [Comparison](comparison.md) (Englisch).
 
