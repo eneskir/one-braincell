@@ -66,4 +66,4 @@ The last one is for chats that cannot open files on your computer: the normal ch
 - **Several computers:** the folder can be in a synced place such as OneDrive or iCloud Drive. We have not tried this. If the sync leaves a second copy of a file, the tools should show you the difference before they save.
 - **A shared computer account** means shared rules. Don't connect tools there that others use too.
 - **"Erase for good"** removes what you named from the whole folder, its history too. Old chats, backups and synced copies may still hold what you erased.
-- **After you move the folder,** say "I moved my shared brain. Follow Move in C:/Users/you/brain/SETUP.md", with the new path. The tool then corrects the path wherever the brain was connected and names the tools whose files it could not change.
+- **After you move the folder,** say "I moved my shared brain. Follow Move in C:/Users/you/brain/SETUP.md", with the new path. The tool checks each change before it updates `connections.md`. If it cannot confirm a change, it keeps the old path there and names the tool and file. Repeat the request once the file is available.

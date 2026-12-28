@@ -53,6 +53,11 @@ class BrainTest(unittest.TestCase):
     def test_setup_gives_the_sentence_that_was_tried(self):
         self.assertIn(f"```text\n{live.POINTER.format(brain='BRAIN')}```", self.setup)
 
+    def test_move_keeps_a_failed_change_available_for_retry(self):
+        move = self.setup.split("## Move\n")[1].split("\n## ")[0]
+        self.assertRegex(move, r"(?i)check.*before.*connections\.md")
+        self.assertRegex(move, r"(?i)keep the old path.*retry")
+
     def test_everything_start_sends_to_setup_is_there(self):
         for task in ("Connect", "Update", "Move", "Disconnect"):
             self.assertIn(f"\n## {task}\n", self.setup)
