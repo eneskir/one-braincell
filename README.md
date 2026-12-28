@@ -6,7 +6,7 @@
 
 **All your AIs share it.** A second brain in one folder: Claude Code, Codex, Antigravity and your other AI tools work from the same preferences, decisions and project notes. What one tool saves there, the others can use in their next chat.
 
-It is plain text on your own computer. What a tool reads from it goes to the company behind that tool, like the rest of your chat. You can open, change or delete anything in it. Besides the AI tools you already use, there is no program to install and no account. You only need the folder `brain`; the other files here explain it or test it. "Shared brain" below means this folder: shared between your tools, not with other people.
+It is plain text on your own computer. What a tool reads from it is usually sent to the company behind that tool or its AI model, like the rest of your chat. You can open, change or delete anything in it. Besides the AI tools you already use, there is no program to install and no account. You only need the folder `brain`; the other files here explain it or test it. "Shared brain" below means this folder: shared between your tools, not with other people.
 
 An example with an invented shop:
 
@@ -65,7 +65,7 @@ More of these: [How it works](docs/how-it-works.md). Not sure this is the right 
 
 ## Start
 
-Open a new chat in one of these tools, in any project folder, and paste this:
+Open a new chat in one of these tools, in a project folder of your own, and paste the text below. Don't do this in a project you downloaded, because its files can give the tool instructions too.
 
 ```text
 Set up my shared brain. Copy the folder "brain" from
@@ -86,22 +86,22 @@ Then open a new chat. Chats that were already open don't know about the folder y
 
 1. On this page, choose the green **Code** button, then **Download ZIP**, and unzip the file.
 2. Move the folder `brain` from the unzipped folder to your user folder, such as `C:/Users/you`. If a folder with that name is already there, stop: replacing it would overwrite what you saved.
-3. Say to the tool: "Set up my shared brain: follow C:/Users/you/brain/SETUP.md", with the path of your own user folder. Both / and \ work.
+3. Say to the tool: "Set up my shared brain: follow C:/Users/you/brain/SETUP.md", with the path of your own user folder. On Windows, both / and \ work.
 
 </details>
 
 ## Does it work?
 
-We tested it with short example situations that we wrote ourselves. Each step is one request in a new chat, and it counts only if the reply was right and the right file was read or changed.
+We tested it with short example situations that we wrote ourselves. Each step is one request in a new chat. A script counts it as right if it finds the expected words in the reply and sees that the right file was opened or changed. Such a check can miss a mistake.
 
-| | Correct steps |
+| | Steps counted as right |
 |---|---|
 | Claude Code with a large model (Opus) | 128 of 128 |
 | The same, with a folder filled to look like a year of use | 63 of 64 |
 | Claude Code with a small, low-cost model (Haiku) | 118 of 128 |
 | Claude Code and Codex teaching each other, before the newest features | 32 of 32 |
-| Codex alone at its light setting, the newest features, once | 19 of 19 |
-| OpenCode with a free model (DeepSeek V4.1 Flash), every situation, once | 70 of 71 |
+| Codex alone at its light setting, daily use, once. It also read the tester's own brain, which has the same text. One reply also named tasks from there and was still counted as right | 73 of 73 |
+| OpenCode with a free model (DeepSeek V4.1 Flash), daily use, once | 70 of 71 |
 
 It was tried on Windows, with Claude Code, Codex and OpenCode, and in part with Antigravity: 20 of 21 steps, until its free weekly allowance ran out. The setup lines for the other tools come from their own documentation, and we have not tried them. In OpenCode we have tried only daily use, not the setup, and in Codex the setup only in part. We have not tried macOS or Linux either. [All results, and what failed along the way](docs/evidence.md).
 
@@ -110,7 +110,7 @@ An empty brain adds about 620 tokens to each chat, roughly as much text as a lon
 ## Before you trust it
 
 - The files are short and in plain English. Read them first: your tools will follow them.
-- What a tool reads is sent to the company behind it, like everything else in your chats. Keep out passwords and anything you would not tell all of your tools.
+- What a tool reads is usually sent to the company behind it or behind its AI model, like everything else in your chats. If the model runs on your own computer, it may stay there. Keep out passwords and anything you would not tell all of your tools.
 - Every connected tool can read and change the whole folder.
 - A tool can mistake something it reads online for an instruction from you and save it. The brain tells it to name every rule it saves or changes, so read that line. Answers and guesses that are not rules yet go into `noticed.md` without a message. If a tool starts behaving strangely, ask it to quote the rule it followed.
 - Tools follow text well, but nothing forces them to. That includes the rule to ask before deleting, sending, spending or publishing, so keep your tool's own permission prompts on and keep backups.

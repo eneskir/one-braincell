@@ -6,7 +6,7 @@
 
 **Kullandığın bütün yapay zekâlar tek bir beyin hücresini paylaşıyor.** Tek klasörde ikinci bir beyin: Claude Code, Codex, Antigravity ve kullandığın öteki yapay zekâ araçları senin tercihlerini, kararlarını ve projelerinin son durumunu aynı yerden okur. Birinin bu klasöre kaydettiğini ötekiler de bir sonraki sohbetlerinde kullanabilir.
 
-Klasördeki her şey senin bilgisayarında duran düz metindir. Bir aracın okuduğu kısım, sohbetlerin gibi, o aracı yapan şirkete gider. İstediğin dosyayı açar, değiştirir ya da silersin. Zaten kullandığın yapay zekâ araçlarından başka program kurman ya da hesap açman gerekmez. Bu projeden sana gereken tek şey `brain` klasörü. Aşağıda “ortak beyin” dediğimiz bu klasördür: Araçların onu ortak kullanır, başka insanlarla paylaşılmaz.
+Klasördeki her şey senin bilgisayarında duran düz metindir. Bir aracın okuduğu kısım, sohbetlerin gibi, genellikle o aracı ya da kullandığı yapay zekâ modelini sunan şirkete gider. İstediğin dosyayı açar, değiştirir ya da silersin. Zaten kullandığın yapay zekâ araçlarından başka program kurman ya da hesap açman gerekmez. Bu projeden sana gereken tek şey `brain` klasörü. Aşağıda “ortak beyin” dediğimiz bu klasördür: Araçların onu ortak kullanır, başka insanlarla paylaşılmaz.
 
 Klasördeki metinler İngilizcedir, çünkü onları yapay zekâ okur. Araçlarla Türkçe konuşursun, onlar da sana Türkçe cevap verir.
 
@@ -29,7 +29,7 @@ Araç bir şeyi yanlış yapınca her zamanki gibi söyle, yeniden gerekecek dü
 - “Yaptığın işi kontrol et.” Biten işi istediklerinle tek tek karşılaştırır ve yanlışları düzeltir. Bunu yalnız sen isteyince ya da adını verdiğin iş türlerinde yapar.
 - “Bunu sıkı bir kontrolden geçir.” Aracın bu işte yer almamış bir yardımcısı ortaya çıkan işi inceler ve hata arar. Yardımcısı olmayan araç bunu kendisi yapar.
 - “C:/Users/you/Notes klasöründeki notlarımı ortak beynime bağla.” Zaten tuttuğun notlar içindir, örneğin bir Obsidian kasası. Notlar yerinde kalır. Araçlar bir iş için gerektiğinde doğru notu açar, seninle ilgili yeni bilgileri de o nota ekleyebilir. Bağlamadan önce hangi notların özel olduğunu sana sorar. Sana cevap vermek için gerekirse onları da açabilir.
-- “Ortak beynimi güncelle.” Yenilikleri gösterir ve uygulamadan önce sorar. Yalnız adı büyük harfle yazılan dosyalar (`START.md` gibi) yenilenir, ötekiler yerinde kalır.
+- “Ortak beynimi güncelle.” Yenilikleri gösterir ve uygulamadan önce sorar. Yalnız adı büyük harfle yazılan dört dosya (`START.md` gibi) yenilenir, ötekiler yerinde kalır.
 - “Ortak beynimin bağlantısını kes.” Aracın ayarlarına eklediği satırları çıkarır, klasör yerinde kalır. Bunu her araçta ayrı ayrı söyle.
 
 Aynı soruya üç ayrı sohbette aynı cevabı verirsen araç bunu kural yapar ve bir daha sormaz. İzinler bu yolla kurala dönüşmez. Küçük yapay zekâ modelleri saymayı sık sık unutur.
@@ -38,7 +38,7 @@ Araçların uyduğu metinleri kurulumdan önce okuyabilirsin (İngilizce): [Kayd
 
 ## Başla
 
-Bu araçlardan birinde, herhangi bir proje klasöründe yeni bir sohbet aç. [İngilizce sayfadaki kurulum metnini](../README.md#start) kopyalayıp yapıştır. Bu metin araçtan `brain` klasörünü GitHub'dan kullanıcı klasörüne kopyalamasını, aynı adda bir klasör varsa durup sana sormasını, sonra da `SETUP.md` dosyasındaki adımları izlemesini ister. Göndermeden önce altına, seninle Türkçe konuşmasını isteyen şu cümleyi ekle:
+Bu araçlardan birinde, kendi proje klasörlerinden birinde yeni bir sohbet aç. Bunu internetten indirdiğin bir projede yapma, çünkü oradaki dosyalar da araca talimat verebilir. [İngilizce sayfadaki kurulum metnini](../README.md#start) kopyalayıp yapıştır. Bu metin araçtan `brain` klasörünü GitHub'dan kullanıcı klasörüne kopyalamasını, aynı adda bir klasör varsa durup sana sormasını, sonra da `SETUP.md` dosyasındaki adımları izlemesini ister. Göndermeden önce altına, seninle Türkçe konuşmasını isteyen şu cümleyi ekle:
 
 ```text
 Speak Turkish with me.
@@ -53,10 +53,10 @@ Sonra yeni bir sohbet aç. Önceden açık olan sohbetler klasörü henüz bilme
 ## Güvenmeden önce
 
 - Klasördeki dosyalar kısa ve İngilizcedir. Araçlar bunlara uyacak, o yüzden önce kendin oku ya da çevirtip oku.
-- Bir aracın okuduğu her şey, sohbetlerin gibi, o aracı yapan şirkete gider. Şifrelerini ve araçlarının hepsinin bilmesini istemediğin şeyleri klasöre yazma.
+- Bir aracın okuduğu her şey, sohbetlerin gibi, genellikle o aracı ya da kullandığı yapay zekâ modelini sunan şirkete gider. Model kendi bilgisayarında çalışıyorsa okudukları orada kalabilir. Şifrelerini ve araçlarının hepsinin bilmesini istemediğin şeyleri klasöre yazma.
 - Bağlı her araç klasörün tamamını okuyabilir ve değiştirebilir.
 - Araç, internette okuduğu bir şeyi senin isteğin sanıp kaydedebilir. Kaydettiği ya da değiştirdiği her kuralı sana söylemesi gerekir, o satırı oku. Henüz kural olmayan cevapları ve tahminleri ise haber vermeden `noticed.md` dosyasına yazar. Tuhaf davranırsa uyduğu kuralı olduğu gibi yazmasını iste.
-- Araçlar yazılı kurallara iyi uyar ama onları buna zorlayan bir şey yoktur.
+- Araçlar yazılı kurallara iyi uyar ama onları buna zorlayan bir şey yoktur. Bu yüzden dosyalarını yedekle.
 
 Windows'ta Claude Code, Codex ve OpenCode ile denendi. Antigravity ile yalnız bir kısmı denendi. En yeni özellikler çoğunlukla Claude Code ile, birer kez de Codex ve OpenCode ile denendi. Öteki araçların kurulum satırları kendi belgelerinden alındı. O araçları, macOS'i ve Linux'u henüz denemedik. OpenCode'da yalnız günlük kullanımı denedik, kurulumu denemedik. Codex'te kurulumun yalnız bir kısmını denedik. Bütün sonuçlar: [Evidence](evidence.md) (İngilizce). Benzer projelerden farkı: [Comparison](comparison.md) (İngilizce).
 

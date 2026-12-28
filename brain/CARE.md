@@ -5,8 +5,8 @@ For the AI tool. Read only the part you need. Where nothing else is said, show m
 ## Summary
 When I ask for it, or say yes to your offer.
 1. Read the lines in history/ since the "last" date in the summary line of me.md, that day included, all of them if it has none, the "Now" lines in projects/, and noticed.md.
-2. Tell me in at most ten short lines, numbered: what was saved, changed or dropped, the guesses that wait for my yes or no (not those marked `no`), and what is next in each project. Name a private matter only by its topic.
-3. Write today as the last date and the new next date into the summary line, such as `- **summary:** every week, last: 2026-12-23, next: 2026-12-30`, and nothing else until I answer. Then do what I say, such as "3 is wrong".
+2. Tell me in at most ten short lines, numbered: what was saved, changed or dropped, the guesses that wait for my yes or no (not those marked `no`), and what is next in each project. If ten lines are not enough, say what you left out; if that includes changes, ask whether I want to see or skip them. Name a private matter only by its topic.
+3. Write today as the last date and the new next date into the summary line, such as `- **summary:** every week, last: 2026-12-23, next: 2026-12-30`, but if you left out changes, only after I have seen or skipped them. Write nothing else until I answer. Then do what I say, such as "3 is wrong".
 
 How often is up to me: every week, every two weeks, every month, or never, then without a date. "Not now" moves only the next date.
 

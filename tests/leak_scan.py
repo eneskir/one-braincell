@@ -1,4 +1,4 @@
-"""Scan every tracked file for credential files, real-looking keys, email addresses and local user paths.
+"""Scan every tracked file, and what is staged of it, for credential files, real-looking keys, email addresses and local user paths.
 
 Development tool, run in CI as a second gate: a commit made in the web editor or on a machine without a
 local scan is caught here. A JPEG may hold nothing but the picture: no camera data, place, comment or attached bytes. Scanning no file is a failure too, since "clean" over nothing proves nothing.
@@ -75,13 +75,22 @@ def scan(root, names):
     return findings
 
 
+def staged_otherwise(root):
+    """Findings in the staged text of files that were changed again afterwards; a commit takes the staged text."""
+    def git(*command):
+        return subprocess.run([shutil.which("git"), "-C", str(root), *command], capture_output=True, check=True).stdout.decode("utf-8", "replace")
+    names = [name for name in git("diff", "--name-only", "--diff-filter=M", "-z").split("\0") if name]
+    pictures = [(name, 0, "changed after it was staged, stage it again") for name in names if name.endswith(".jpg")]
+    return pictures + [(name, number, f"{kind}, staged") for name in names if not name.endswith(".jpg") for number, kind in scan_text(git("show", f":{name}"))]
+
+
 def main():
     listed = subprocess.run([shutil.which("git"), "-C", str(ROOT), "ls-files", "-z"], capture_output=True)
     names = [name for name in listed.stdout.decode("utf-8").split("\0") if name]
     if listed.returncode or not names:
         print("no tracked files to scan", file=sys.stderr)
         return 2
-    findings = scan(ROOT, names)
+    findings = scan(ROOT, names) + staged_otherwise(ROOT)
     for name, number, kind in findings:
         print(f"{name}:{number}: {kind}")
     print(f"scanned {len(names)} files, {len(findings)} findings")

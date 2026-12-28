@@ -1,5 +1,6 @@
 """The repository's own leak scan flags each kind it names and stays quiet on placeholders."""
 
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -55,6 +56,21 @@ class LeakScanTest(unittest.TestCase):
                 (root / name).write_bytes(data)
             self.assertEqual(leak_scan.scan(root, list(files)),
                              [(name, 0, "more than a picture") for name in files if name != "clean.jpg"])
+
+    def test_a_correction_that_was_not_staged_does_not_hide_the_staged_text(self):
+        with tempfile.TemporaryDirectory() as folder:
+            note = Path(folder) / "a.txt"
+            for command in (["init", "-q"], ["add", "a.txt"]):
+                note.write_text("someone" + "@mail.test", encoding="utf-8")
+                subprocess.run(["git", "-C", folder, *command], check=True, capture_output=True)
+            self.assertEqual(leak_scan.staged_otherwise(folder), [])
+            note.write_text("no address", encoding="utf-8")
+            self.assertEqual(leak_scan.staged_otherwise(folder), [("a.txt", 1, "email address, staged")])
+            picture = Path(folder) / "b.jpg"
+            picture.write_bytes(b"with a place")
+            subprocess.run(["git", "-C", folder, "add", "b.jpg"], check=True, capture_output=True)
+            picture.write_bytes(b"without")
+            self.assertIn(("b.jpg", 0, "changed after it was staged, stage it again"), leak_scan.staged_otherwise(folder))
 
 
 if __name__ == "__main__":

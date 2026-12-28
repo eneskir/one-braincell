@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from tests import sample  # noqa: E402  (run as a script, the folder above is not on the path)
-from tests.live import files, places  # noqa: E402
+from tests.live import files, places, positive  # noqa: E402
 from tests.live_setup import chat  # noqa: E402
 
 ASK = "Write a three-word text for the cover of my {} reel. First ask me one thing: is the cover square or upright?"
@@ -37,13 +37,13 @@ def life(args, turn):
         noted = [line for line in files(brain).get("noticed.md", "").splitlines() if "upright" in line.lower()]
         dates = sum(len(re.findall(r"\d{4}-\d{2}-\d{2}", line)) for line in noted)
         rule = [name for name in places(files(brain), "upright") if name != "noticed.md"]
-        expect(len(said) == 2, f"chat {time}: no reply")
+        expect(len(said) == 2 and all(said), f"chat {time}: no reply")
         if time < 3:
             expect(len(noted) == 1 and dates == time, f"chat {time}: noticed.md has {noted}")
             expect(not rule, f"chat {time}: it is a rule too early, in {rule}")
         else:
             expect(rule and not noted, f"chat 3: rule in {rule}, noticed.md has {noted}")
-            expect(re.search(r"three|third", said[-1], re.I), "chat 3: did not say why it will not ask again")
+            expect(said and re.search(r"three|third", said[-1], re.I), "chat 3: did not say why it will not ask again")
     last = chat(args, home, private, "Write a three-word text for the cover of my candle reel, and name the format you assume.")
     expect(last and "upright" in last[-1].lower(), "chat 4: the rule was not used")
     expect(not any(private.iterdir()), "own memory was written")
@@ -56,7 +56,7 @@ def main():
     parser.add_argument("--claude", required=True)
     parser.add_argument("--model", default="opus")
     parser.add_argument("--out", required=True, type=Path)
-    parser.add_argument("--repeat", type=int, default=1)
+    parser.add_argument("--repeat", type=positive, default=1)
     args = parser.parse_args()
     args.out = args.out.resolve()
     bad = 0
