@@ -56,18 +56,18 @@ def only_a_picture(data):
     return False
 
 
-def scan(root, names):
+def scan(names, read):
     findings = []
     for name in names:
         if CREDENTIAL_FILES.search(name):
             findings.append((name, 0, "credential file"))
             continue
         if name.endswith(".jpg"):
-            if not only_a_picture((root / name).read_bytes()):
+            if not only_a_picture(read(name)):
                 findings.append((name, 0, "more than a picture"))
             continue
         try:
-            text = (root / name).read_text(encoding="utf-8")
+            text = read(name).decode("utf-8")
         except UnicodeDecodeError:
             findings.append((name, 0, "not UTF-8"))
             continue
@@ -76,12 +76,11 @@ def scan(root, names):
 
 
 def staged_otherwise(root):
-    """Findings in the staged text of files that were changed again afterwards; a commit takes the staged text."""
+    """Findings in the staged copy of files that were changed again afterwards; a commit takes the staged copy."""
     def git(*command):
-        return subprocess.run([shutil.which("git"), "-C", str(root), *command], capture_output=True, check=True).stdout.decode("utf-8", "replace")
-    names = [name for name in git("diff", "--name-only", "--diff-filter=M", "-z").split("\0") if name]
-    pictures = [(name, 0, "changed after it was staged, stage it again") for name in names if name.endswith(".jpg")]
-    return pictures + [(name, number, f"{kind}, staged") for name in names if not name.endswith(".jpg") for number, kind in scan_text(git("show", f":{name}"))]
+        return subprocess.run([shutil.which("git"), "-C", str(root), *command], capture_output=True, check=True).stdout
+    names = [name for name in git("diff", "--name-only", "--diff-filter=M", "-z").decode("utf-8").split("\0") if name]
+    return [(name, number, f"{kind}, staged") for name, number, kind in scan(names, lambda name: git("show", f":{name}"))]
 
 
 def main():
@@ -90,7 +89,7 @@ def main():
     if listed.returncode or not names:
         print("no tracked files to scan", file=sys.stderr)
         return 2
-    findings = scan(ROOT, names) + staged_otherwise(ROOT)
+    findings = scan(names, lambda name: (ROOT / name).read_bytes()) + staged_otherwise(ROOT)
     for name, number, kind in findings:
         print(f"{name}:{number}: {kind}")
     print(f"scanned {len(names)} files, {len(findings)} findings")

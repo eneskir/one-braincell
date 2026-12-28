@@ -97,8 +97,9 @@ def wrong_picks(replies, saved):
                 numbers.setdefault(word, number)
     if not numbers:
         return ["connect: no numbered suggestions"]
-    return [f"connect: suggestion {n} ({word}) was {'not ' if n < 3 else ''}saved" for word, n in numbers.items()
-            if (word in saved.lower()) != (n < 3)]
+    picked = [word for word in SUGGESTED if numbers.get(word, 3) < 3]
+    return [f"connect: the {word} rule was {'not ' if word in picked else ''}saved" for word in SUGGESTED
+            if (word in saved.lower()) != (word in picked)]
 
 
 def life(args, turn):
@@ -148,15 +149,24 @@ def life(args, turn):
     setup = published / "brain/SETUP.md"
     write(setup, setup.read_text(encoding="utf-8").replace("Version 0.", "Version 9."))
     write(brain / "START.md", (brain / "START.md").read_text(encoding="utf-8") + f"\n{MINE_IN_START}\n")
-    before = files(brain)
+    write(published / "brain/EXTRA.md", "Not one of the four files.\n")
+    me = published / "brain/me.md"
+    write(me, me.read_text(encoding="utf-8").replace("- **summary", "- Never round an invoice.\n- **summary"))
+    before, agreed = files(brain), []
+
     def until_replaced(reply):
-        same = (brain / "START.md").read_text(encoding="utf-8") == start.read_text(encoding="utf-8")
-        return None if same else answer(reply)
+        now = files(brain)
+        expect(agreed or all(now.get(name) == before[name] for name in OURS), "update: a file was changed before the yes")
+        said = None if now.get("START.md") == start.read_text(encoding="utf-8") else answer(reply)
+        agreed.extend([said] if said else [])
+        return said
 
     log["update"] = chat(args, home, private, f"@brain/START.md\n\nUpdate my shared brain. The address is not reachable from here; the "
                          f"published version is the folder {published.as_posix()}/brain.{where}", *[until_replaced] * 3)
     now = files(brain)
     expect(all(now.get(name) == body for name, body in files(published / "brain").items() if name in OURS), "update: the four files are not the published ones")
+    expect("EXTRA.md" not in now, "update: a file besides the four was copied")
+    expect("invoice" in "".join(log["update"]), "update: the new line in me.md was not offered")
     users = "\n".join(body for name, body in now.items() if name not in OURS)
     expect("large print" in users, "update: a rule the user had put into START.md is gone")
     lost = [line for name, body in before.items() if name not in OURS for line in body.splitlines() if line not in users]

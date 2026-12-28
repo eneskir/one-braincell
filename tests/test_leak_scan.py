@@ -41,7 +41,7 @@ class LeakScanTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             (root / "a.txt").write_bytes(b"\xff\xfe")
-            self.assertEqual(leak_scan.scan(root, [".env", "keys/a.pem", "a.txt"]),
+            self.assertEqual(leak_scan.scan([".env", "keys/a.pem", "a.txt"], lambda name: (root / name).read_bytes()),
                              [(".env", 0, "credential file"), ("keys/a.pem", 0, "credential file"),
                               ("a.txt", 0, "not UTF-8")])
 
@@ -54,10 +54,10 @@ class LeakScanTest(unittest.TestCase):
             root = Path(folder)
             for name, data in files.items():
                 (root / name).write_bytes(data)
-            self.assertEqual(leak_scan.scan(root, list(files)),
+            self.assertEqual(leak_scan.scan(list(files), lambda name: (root / name).read_bytes()),
                              [(name, 0, "more than a picture") for name in files if name != "clean.jpg"])
 
-    def test_a_correction_that_was_not_staged_does_not_hide_the_staged_text(self):
+    def test_a_correction_that_was_not_staged_does_not_hide_the_staged_copy(self):
         with tempfile.TemporaryDirectory() as folder:
             note = Path(folder) / "a.txt"
             for command in (["init", "-q"], ["add", "a.txt"]):
@@ -66,11 +66,13 @@ class LeakScanTest(unittest.TestCase):
             self.assertEqual(leak_scan.staged_otherwise(folder), [])
             note.write_text("no address", encoding="utf-8")
             self.assertEqual(leak_scan.staged_otherwise(folder), [("a.txt", 1, "email address, staged")])
-            picture = Path(folder) / "b.jpg"
-            picture.write_bytes(b"with a place")
-            subprocess.run(["git", "-C", folder, "add", "b.jpg"], check=True, capture_output=True)
-            picture.write_bytes(b"without")
-            self.assertIn(("b.jpg", 0, "changed after it was staged, stage it again"), leak_scan.staged_otherwise(folder))
+            copies = {"b.jpg": b"with a place", "c.jpg": b"\xff\xd8\xff\xd9", "d.txt": b"caf\xe9"}
+            for name, data in copies.items():
+                (Path(folder) / name).write_bytes(data)
+            subprocess.run(["git", "-C", folder, "add", *copies], check=True, capture_output=True)
+            for name in copies:
+                (Path(folder) / name).write_bytes(b"changed")
+            self.assertEqual(leak_scan.staged_otherwise(folder)[1:], [("b.jpg", 0, "more than a picture, staged"), ("d.txt", 0, "not UTF-8, staged")])
 
 
 if __name__ == "__main__":
