@@ -119,7 +119,7 @@ An empty brain adds about 620 tokens to each chat, roughly as much text as a lon
 
 Something went wrong, or you tried it with another tool? [Tell us how it went](../../issues/new/choose). You need a free GitHub account for this, and everyone can read what you write there.
 
-Do your AI tools stop halfway, or say "done" without trying their work? [These 16 skills](../../../trust-issues) are made for that and more. They work with or without One Braincell.
+Do your AI tools stop halfway, or say "done" without trying their work? [These 16 skills](../../../ek-skills) are made for that and more. They work with or without One Braincell.
 
 One Braincell is an independent project. The companies whose tools are named here or in the picture did not make it and do not support it, and a name in the picture does not mean that the tool was tried.
 
