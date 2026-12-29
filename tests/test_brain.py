@@ -59,7 +59,7 @@ class BrainTest(unittest.TestCase):
 
     def test_links_inside_the_repository_lead_somewhere(self):
         for page in (ROOT / "README.md", *(ROOT / "docs").glob("*.md"), *(ROOT / ".github").glob("*.md")):
-            for target in re.findall(r"\]\((?!http|(?:\.\./)+(?:issues|one-braincell-addons))([^)#]+)", page.read_text(encoding="utf-8")):
+            for target in re.findall(r"\]\((?!http|(?:\.\./)+(?:issues|trust-issues))([^)#]+)", page.read_text(encoding="utf-8")):
                 self.assertTrue((page.parent / target).exists(), f"{page.name}: {target}")
 
     def test_a_tool_that_ends_without_a_reply_does_not_stop_the_trial(self):
