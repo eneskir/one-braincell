@@ -50,6 +50,11 @@ class BrainTest(unittest.TestCase):
     def test_the_users_file_is_loaded_with_ours(self):
         self.assertIn("@me.md", self.start.splitlines())
 
+    def test_browser_choice_is_optional(self):
+        for phrase in ("no browser preference", "needs sign-in", "built-in browser", "new tab in your default browser",
+                       "without asking each time", "If I agree", "leave my tabs alone", "If I decline"):
+            self.assertIn(phrase, self.setup)
+
     def test_setup_gives_the_sentence_that_was_tried(self):
         self.assertIn(f"```text\n{live.POINTER.format(brain='BRAIN')}```", self.setup)
 
