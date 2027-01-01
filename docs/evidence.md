@@ -117,3 +117,7 @@ These are the reasons for some of the sentences in the brain.
 - A brain that is really a year old, or one used by somebody who did not build it.
 - A folder that is synced between two computers.
 - Very long chats.
+
+## Version 0.3.0
+
+On Windows, 30 automated tests passed, including checks for the browser decline note and distinct chat labels. The repository scan found no matches. These tests check the instructions and test harness. The live setup and preference trials were not repeated for this release. Earlier model scores apply to the versions tested above.

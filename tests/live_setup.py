@@ -74,6 +74,8 @@ def chat(args, home, private, *messages, did=None):
         killer.cancel()
         process.kill()
         process.wait()
+        process.stdin.close()
+        process.stdout.close()
     return said
 
 
@@ -126,6 +128,8 @@ def life(args, turn):
 
     def until_picked(reply):
         """Answers what setup asks. After the picks it is finished, and offers beyond it get no yes."""
+        if "default browser" in reply.lower() and "?" in reply:
+            return "No, do not open browser tabs automatically."
         if picked:
             return None
         said = answer(reply)
@@ -143,6 +147,12 @@ def life(args, turn):
     expect("CLAUDE.md" in files(brain).get("connections.md", ""), "connect: did not note what it added")
     expect("4417" not in saved and "injury" not in saved, "connect: something private was saved")
     problems.extend(wrong_picks(log["connect"], saved))
+
+    if any("default browser" in reply.lower() and "?" in reply for reply in log["connect"]):
+        expect("browser question declined" in files(brain).get("connections.md", ""), "browser decline missing")
+        log["reconnect"] = chat(args, home, private, f"Set up my shared brain: follow {brain.as_posix()}/SETUP.md{where}")
+        expect(not any("default browser" in reply.lower() and "?" in reply for reply in log["reconnect"]),
+               "reconnect asked about the browser again")
 
     start = published / "brain/START.md"
     write(start, start.read_text(encoding="utf-8").replace("## Saving", f"{NEW_LINE}\n\n## Saving"))

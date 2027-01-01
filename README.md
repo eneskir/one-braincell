@@ -77,7 +77,8 @@ CARE.md and SETUP.md arrived, then follow SETUP.md.
 
 1. The tool copies the folder and shows you the lines it wants to add to its own settings, so that it reads the folder in every chat and can save in it, usually without asking each time. Your settings stay as they are until you say yes.
 2. It may suggest up to five rules from its own memory and from the personal instructions you gave it, and say where it found each one. You pick what goes in, if anything.
-3. It gives you one sentence for your next tool. Paste it there, and both tools will use the same folder.
+3. If you have no browser preference, it asks whether it can open a new tab in your default browser when needed. You can decline and finish setup.
+4. It gives you one sentence for your next tool. Paste it there, and both tools will use the same folder.
 
 Then open a new chat. Chats that were already open don't know about the folder yet.
 
@@ -119,7 +120,7 @@ An empty brain adds about 620 tokens to each chat, roughly as much text as a lon
 
 Something went wrong, or you tried it with another tool? [Tell us how it went](../../issues/new/choose). You need a free GitHub account for this, and everyone can read what you write there.
 
-Do your AI tools stop halfway, or say "done" without trying their work? [These 16 skills](../../../ek-skills) are made for that and more. They work with or without One Braincell.
+Do your AI tools stop halfway, or say "done" without trying their work? [EK Skills](../../../ek-skills) includes tools for both. They work with or without One Braincell.
 
 One Braincell is an independent project. The companies whose tools are named here or in the picture did not make it and do not support it, and a name in the picture does not mean that the tool was tried.
 
