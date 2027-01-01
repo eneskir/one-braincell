@@ -58,6 +58,20 @@ class BrainTest(unittest.TestCase):
     def test_setup_gives_the_sentence_that_was_tried(self):
         self.assertIn(f"```text\n{live.POINTER.format(brain='BRAIN')}```", self.setup)
 
+    def test_repeat_setup_respects_a_declined_browser_question(self):
+        connect = self.setup.split("## Connect\n")[1].split("## Connect my notes")[0]
+        step = connect.split("\n5. ")[1].split("\n6. ")[0]
+        before, after = step.split("If I decline")
+        self.assertIn("Skip this step if connections.md contains `browser question declined`", before)
+        self.assertIn("Add `browser question declined` to connections.md", after)
+        self.assertIn("grants no permission", after)
+
+    def test_preferences_count_chats_instead_of_dates(self):
+        self.assertIn("third distinct chat", self.save)
+        self.assertIn("Reuse that label across days", self.save)
+        self.assertIn("even on the same day", self.save)
+        self.assertIn("ask before promoting", self.save)
+
     def test_move_keeps_a_failed_change_available_for_retry(self):
         move = self.setup.split("## Move\n")[1].split("\n## ")[0]
         self.assertRegex(move, r"(?i)check.*before.*connections\.md")
