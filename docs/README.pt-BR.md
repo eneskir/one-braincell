@@ -23,6 +23,8 @@ Corrija a ferramenta como sempre: ela salva, sem você pedir, as correções que
 - "Apague essa regra do meu cérebro compartilhado para sempre." A ferramenta remove a regra e as cópias dela na pasta `history`, e isso não pode ser desfeito. Chats antigos, backups e cópias sincronizadas ainda podem contê-la. Se era uma senha, troque-a.
 - "Me dê o resumo." Mostra o que foi salvo desde o último, e você desfaz o que estiver errado. Uma vez por semana, no fim de uma resposta, ela pergunta se você quer o resumo; diga "faça o resumo uma vez por mês" ou "não me ofereça mais resumos", se preferir.
 - "O que está pendente para mim?" Lista o que vem a seguir em todos os seus projetos.
+- "O que posso fazer com meu cérebro compartilhado?" Sugere no máximo três coisas que combinam com o que você fez ultimamente, cada uma com uma frase que você pode dizer.
+- "Importe o que o ChatGPT lembra sobre mim." Você recebe uma mensagem para colar no ChatGPT, depois cola a resposta aqui e escolhe o que salvar.
 - "Verifique meu cérebro compartilhado." Procura regras que se contradizem, estão desatualizadas, não são claras ou são perigosas, e não muda nada até você dizer que sim.
 - "O que você pode fazer sem me perguntar?" Você define os limites em uma só mensagem. Apagar, enviar, publicar e gastar dinheiro ficam sempre em "pergunte antes". É uma instrução para a ferramenta, não um bloqueio, então deixe ativados também os pedidos de permissão da própria ferramenta.
 - "Gostei deste cartaz." Salva aquilo de que você gostou nele. Com o tempo, isso se torna seu estilo padrão, que vale enquanto você não indicar outro para um projeto.

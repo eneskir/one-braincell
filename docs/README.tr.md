@@ -23,6 +23,8 @@ Araç bir şeyi yanlış yapınca her zamanki gibi söyle, yeniden gerekecek dü
 - “Şu kuralı ortak beynimden kalıcı olarak sil.” Kuralı ve `history` klasöründeki kopyalarını siler, geri dönüşü yoktur. Eski sohbetlerde, yedeklerde ve eşitlenen kopyalarda kalmış olabilir. Sildiğin bir şifreyse onu değiştir.
 - “Bana özeti ver.” Son özetten beri ne kaydedildiğini gösterir, yanlış olanı geri alırsın. Haftada bir, bir cevabın sonunda özet isteyip istemediğini sorar. “Özeti ayda bir ver” ya da “bir daha özet önerme” diyebilirsin.
 - “Bekleyen işlerim neler?” Bütün projelerinde sırada ne olduğunu listeler.
+- “Ortak beynimle neler yapabilirim?” Son günlerde yaptıklarına uygun en fazla üç öneri sunar. Her birinin yanında söyleyebileceğin bir cümle olur.
+- “ChatGPT'nin benim hakkımda hatırladıklarını içe aktar.” ChatGPT'ye yapıştıracağın bir mesaj verir. Cevabı buraya yapıştırırsın ve neyin kaydedileceğini seçersin.
 - “Ortak beynimi gözden geçir.” Birbiriyle çelişen, eskimiş, belirsiz ya da tehlikeli kuralları arar, sen onaylamadan hiçbirini değiştirmez.
 - “Bana sormadan neleri yapabilirsin?” Sınırları tek mesajda belirlersin. Silmek, göndermek, para harcamak ve yayınlamak için kural hep “önce sor” olarak kalır. Bu bir kilit değil, araca verilen yazılı bir talimattır, o yüzden aracın kendi onay sorularını da açık bırak.
 - “Bu afişi beğendim.” Neyi beğendiğini kaydeder. Bunlar zamanla varsayılan stilin olur, bir projede başka bir stil istersen söylemen yeter.
