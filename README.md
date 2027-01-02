@@ -38,8 +38,10 @@ There are no commands to learn. Some things happen in a chat without you asking;
 |---|---|---|
 | You correct something you would otherwise have to repeat, decide something, or say "always", "never" or "remember" | It saves that as a rule and tells you where. | [Saving](brain/SAVE.md) |
 | You give the same answer to the same question in three chats | It becomes a rule, and the tool stops asking. Permissions never become rules this way. Smaller models often forget to count. | [Noticed](brain/SAVE.md#noticed) |
+| You say "Don't remember this chat" | It saves nothing from that chat in the shared brain. | [Saving](brain/SAVE.md) |
 | You start a task | It opens only the rules that fit the task. | [Before acting](brain/START.md#before-acting) |
 | A tool sees the same habit of yours twice | It notes a guess in `noticed.md` and asks you about it in the next summary. It is not a rule until you say yes. It is told to note nothing about health, money, beliefs or other people. | [Noticed](brain/SAVE.md#noticed) |
+| It relies on a note that is only a draft, a plan or a quote, or that was cancelled | It tells you, so you do not mistake an old plan for a decision. | [Before acting](brain/START.md#before-acting) |
 | You say that you are stopping work on a project | It notes where things stand, and any of your tools can pick up from there. | [Formats](brain/SAVE.md#formats) |
 | A week has passed | It asks, in one line, whether you want a summary. | [Summary](brain/CARE.md#summary) |
 
@@ -52,12 +54,14 @@ There are no commands to learn. Some things happen in a chat without you asking;
 | "Erase that rule from my shared brain for good." | It removes the rule and its copies in the history. This cannot be undone. Old chats, backups and synced copies may still have it. If it was a password, change it. | [Saving](brain/SAVE.md) |
 | "Give me the summary." | You see what was saved since the last one and take back what is wrong. You can also say "Make the summary monthly" or "Never offer me a summary". | [Summary](brain/CARE.md#summary) |
 | "What is waiting for me?" | It lists what is next in all your projects. | [What waits for me](brain/CARE.md#what-waits-for-me) |
+| "What can I do with my shared brain?" | It suggests up to three things that fit what you did lately, each with a sentence you can say. Smaller AI models may list everything it can do instead. | [What I can do](brain/CARE.md#what-i-can-do-with-this-brain) |
 | "Check my shared brain." | It looks for rules that contradict each other or are out of date, unclear or dangerous. It changes nothing until you say yes. | [Check-up](brain/CARE.md#check-up) |
 | "Check your work." | It compares its finished work with everything you asked for and corrects what is wrong. | [Check your work](brain/CARE.md#check-your-work) |
 | "Check it hard." | A helper that did not do the work looks for mistakes in it. A tool without helpers does this itself. | [Check your work](brain/CARE.md#check-your-work) |
 | "What may you do without asking?" | You set the limits in one message. Deleting, sending, spending and publishing stay on "ask first". This is an instruction to the tool, not a lock. | [Limits](brain/CARE.md#what-you-may-do-without-asking) |
 | "I like this poster." | It saves what you like about it. Over time this becomes your default style, which your tools use unless you name another one for a project. | [Taste](brain/CARE.md#taste) |
 | "Connect my notes in C:/Users/you/Notes to my shared brain." | Notes you already have, such as an Obsidian vault, stay where they are. Your tools open the right one when a task needs it, and may add new facts about you to it. Before connecting, the tool asks which notes are private. It may still open those when it needs them to answer you. | [Connect my notes](brain/SETUP.md#connect-my-notes) |
+| "Import what ChatGPT remembers about me." | It gives you a message to paste there. You paste the answer back and pick what to save. | [Another AI's memory](brain/SETUP.md#import-another-ais-memory) |
 | "Update my shared brain." | It shows you what is new and asks first. Only the four files with names in capitals, such as `START.md`, are replaced. | [Update](brain/SETUP.md#update) |
 | "Disconnect my shared brain." | The tool removes the lines it added to its own settings. The folder stays. Say this in each tool. | [Disconnect](brain/SETUP.md#disconnect) |
 

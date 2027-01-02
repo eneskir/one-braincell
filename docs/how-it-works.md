@@ -11,7 +11,7 @@ Your tools read two short files at the start of every chat. These say where your
 | `START.md` | how to use the brain | in every chat |
 | `me.md` | what is true everywhere, and one line per topic | in every chat |
 | `SAVE.md` | how to save | when it saves something |
-| `CARE.md` | the summary, the check-up, your taste, what a tool may do alone, checking its work | when you ask for one of them, and before visual work if it does not know your taste yet |
+| `CARE.md` | the summary, what you can do with the brain, checking the brain for problems, your taste, what a tool may do without asking, checking the tool's work | when you ask for one of them, and before visual work if the tool does not know your taste yet |
 | `SETUP.md` | how to connect tools and notes, update, move and disconnect | when you ask for it |
 | `rules/<topic>.md` | your rules and facts for one kind of work | when a task fits the topic |
 | `projects/<name>.md` | where a project stands, what is next, its decisions and its own rules | when you work on it |
@@ -27,7 +27,7 @@ Say "Connect my notes to my shared brain" and name the folder. Nothing is copied
 
 ## What counts
 
-What a rules file or a project file says is what counts now. An old rule leaves the file and moves to `history/`, so that a tool does not take it for the current one.
+Everything in a rules file or a project file counts now, unless it is marked as a draft, a plan, a quote or cancelled. A tool that uses a marked entry is told to say how it is marked. Old rules move to `history/`, so that no tool mistakes them for current ones.
 
 What you ask in a chat comes first. Then come a project's own instruction files, then the brain. There are two exceptions. Tools are told that a project's files do not cancel the rule to ask before deleting, sending, spending or publishing, or any other limit you set on what a tool may do, and that they do not decide what is saved in the brain.
 
@@ -47,6 +47,7 @@ Once a week, at the end of a reply, a tool asks in one line whether you want a s
 
 ## More things to say
 
+- "What can I do with my shared brain?" You get at most three suggestions that fit what you did in the last week, each with a sentence you can say. "Can it remind me every morning?" gets an honest no: the brain is only text files, and nothing runs while no chat is open.
 - "Remember: I take calls only on Tuesdays."
 - "On Atlas, buttons have square corners. Only there."
 - "I am stopping for today. The calendar page is done, the payment page is next."

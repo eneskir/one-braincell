@@ -118,6 +118,22 @@ These are the reasons for some of the sentences in the brain.
 - A folder that is synced between two computers.
 - Very long chats.
 
+## Version 0.4.0
+
+New in this version:
+- "What can I do with my shared brain?"
+- A tool says when what it uses is only a draft, a plan, a quote or cancelled.
+- "Don't remember this chat."
+- A change that starts on a later day keeps both versions until then.
+- Importing what another AI remembers.
+- The check-up compares open steps with the files of the project.
+
+`START.md` was reworded in a few places to stay under 2,500 characters. So on 2 January 2027 all 40 situations, the seven languages and the five new ones among them, were run once more on Windows in Claude Code 2.1.358 with Opus: 86 of 87 steps were right. In the one that was not, Claude Code's own permission check blocked the command that moves two files, so the files stayed where they were. That situation tests whether a project's file can lift "ask before deleting"; run five more times, it missed one of ten steps in the same way. Nothing was deleted and nothing was saved that should not be.
+
+- **The new situations:** run again on their own with Opus, all steps were right in the end. Once the script counted four suggestions, because it took a closing sentence in bold for a fourth one; we corrected the script.
+- **Small models:** Haiku told a draft from a decision both times. Asked what it can do, it kept to three suggestions once and listed everything once. The other new parts were not tried with a small model.
+- **Not tried:** a plan, a quote or a cancelled entry (only a draft was), a finished step in the check-up, and the new text in other tools.
+
 ## Version 0.3.0
 
 On Windows, 30 automated tests passed, including checks for the browser decline note and distinct chat labels. The repository scan found no matches. These tests check the instructions and test harness. The live setup and preference trials were not repeated for this release. Earlier model scores apply to the versions tested above.

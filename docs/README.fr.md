@@ -23,6 +23,8 @@ Corrigez l'outil comme d'habitude : il note de lui-même les corrections qui re
 - « Efface définitivement cette règle de mon cerveau partagé. » Il retire la règle et ses copies dans le dossier `history`, sans retour possible. Les anciennes conversations, les sauvegardes et les copies synchronisées peuvent encore la contenir. Si c'était un mot de passe, changez-le.
 - « Donne-moi le résumé. » Il montre ce qui a été enregistré depuis le dernier, et vous annulez ce qui est faux. Une fois par semaine, il le propose à la fin d'une réponse. Vous pouvez aussi dire « Un résumé par mois » ou « Ne me propose plus de résumé ».
 - « Qu'est-ce que j'ai en attente dans mes projets ? » Il dresse la liste des prochaines étapes de tous vos projets.
+- « Que puis-je faire avec mon cerveau partagé ? » Il propose au plus trois choses en rapport avec ce que vous avez fait récemment, chacune avec une phrase à dire.
+- « Importe ce que ChatGPT a retenu à mon sujet. » Il vous donne un message à coller dans ChatGPT ; vous collez ici la réponse et choisissez ce qui est enregistré.
 - « Vérifie mon cerveau partagé. » Il cherche les règles qui se contredisent, sont dépassées, floues ou dangereuses, et ne change rien tant que vous n'avez pas dit oui.
 - « Qu'as-tu le droit de faire sans me demander ? » Vous fixez les limites en un seul message. Pour supprimer, envoyer, dépenser ou publier, la règle reste « demander d'abord ». C'est une consigne donnée à l'outil, pas un verrou : laissez donc aussi activées les demandes d'autorisation de l'outil lui-même.
 - « J'aime cette affiche. » Il enregistre ce qui vous plaît dans cette affiche. Avec le temps, cela devient votre style par défaut, utilisé tant que vous n'en indiquez pas un autre pour un projet.

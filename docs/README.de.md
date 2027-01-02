@@ -23,6 +23,8 @@ Korrigiere ein Tool wie gewohnt. Korrekturen, die du sonst wiederholen müsstest
 - „Lösch diese Regel endgültig aus dem gemeinsamen Gehirn.“ Entfernt die Regel und ihre Kopien im Ordner `history`. Das lässt sich nicht rückgängig machen. In alten Chats, Backups und synchronisierten Kopien kann sie noch stehen. War es ein Passwort, ändere es.
 - „Gib mir die Zusammenfassung.“ Sie zeigt, was seit der letzten gespeichert wurde, und du machst rückgängig, was nicht stimmt. Das Tool bietet sie einmal pro Woche am Ende einer Antwort an. Sag „Zusammenfassung nur einmal im Monat“ oder „keine Zusammenfassung mehr“, wenn dir das lieber ist.
 - „Was wartet auf mich?“ Listet auf, was in allen deinen Projekten als Nächstes kommt.
+- „Was kann ich mit dem gemeinsamen Gehirn machen?“ Das Tool schlägt höchstens drei Dinge vor, die zu dem passen, was du zuletzt gemacht hast, jeweils mit einem Satz, den du sagen kannst.
+- „Übernimm ins gemeinsame Gehirn, was ChatGPT über mich weiß.“ Du bekommst einen Text zum Einfügen in ChatGPT, fügst die Antwort hier ein und wählst aus, was gespeichert wird.
 - „Prüf das gemeinsame Gehirn.“ Sucht nach Regeln, die sich widersprechen oder veraltet, unklar oder gefährlich sind, und ändert nichts, bis du zustimmst.
 - „Was darfst du tun, ohne zu fragen?“ Du legst die Grenzen in einer Nachricht fest. Beim Löschen, Senden, Geldausgeben und Veröffentlichen bleibt es bei „erst fragen“. Das ist eine Anweisung an das Tool, keine Sperre, also lass auch die Rückfragen deines Tools eingeschaltet.
 - „Dieses Plakat gefällt mir.“ Speichert, was dir daran gefällt. Mit der Zeit entsteht daraus dein Standardstil. Er gilt, solange du für ein Projekt keinen anderen nennst.

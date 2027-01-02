@@ -23,6 +23,8 @@ Corrige a la herramienta como siempre: ella guarda, sin que se lo pidas, las cor
 - «Borra esa regla de mi cerebro compartido para siempre». La herramienta borra la regla y sus copias en la carpeta `history`, y eso no se puede deshacer. Los chats antiguos, las copias de seguridad y las copias sincronizadas pueden conservarla. Si era una contraseña, cámbiala.
 - «Dame el resumen». Muestra lo que se ha guardado desde el último, y tú deshaces lo que esté mal. Una vez a la semana, al final de una respuesta, te pregunta si lo quieres; di «haz el resumen una vez al mes» o «no me ofrezcas más resúmenes» si lo prefieres.
 - «¿Qué tengo pendiente?». Enumera los próximos pasos de todos tus proyectos.
+- «¿Qué puedo hacer con mi cerebro compartido?». Propone como máximo tres cosas que encajan con lo que has hecho últimamente, cada una con una frase que puedes decir.
+- «Importa lo que ChatGPT recuerda de mí». Te da un mensaje para pegar en ChatGPT; pegas aquí la respuesta y eliges qué se guarda.
 - «Revisa mi cerebro compartido». Busca reglas contradictorias, desactualizadas, poco claras o peligrosas, y no cambia nada hasta que digas que sí.
 - «¿Qué puedes hacer sin preguntarme?». Pones los límites en un solo mensaje. Borrar, enviar, publicar y gastar dinero se quedan siempre en «pregunta antes». Es una instrucción para la herramienta, no un bloqueo, así que deja activados también los avisos de permiso de la propia herramienta.
 - «Me gusta este póster». Guarda lo que te gusta de él. Con el tiempo, eso se convierte en tu estilo por defecto, que se usa mientras no indiques otro para un proyecto.
